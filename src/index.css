@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   LifeOS design tokens
+   Dark is the default theme; `html.light` flips the semantics.
+   ============================================================ */
+:root {
+  --bg: #07070c;
+  --bg-elevated: #0c0c14;
+  --surface: #111119;
+  --surface-2: #16161f;
+  --surface-hover: #1b1b26;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --text: #ececf5;
+  --text-muted: #8f8fa8;
+  --text-faint: #5d5d73;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 40px -12px rgba(0, 0, 0, 0.7);
+  --grid-line: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f6f6fa;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f3f8;
+  --surface-hover: #ececf4;
+  --border: rgba(10, 10, 25, 0.09);
+  --border-strong: rgba(10, 10, 25, 0.16);
+  --text: #15151f;
+  --text-muted: #5c5c72;
+  --text-faint: #8a8aa0;
+  --shadow-soft: 0 1px 2px rgba(20, 20, 50, 0.06), 0 12px 32px -14px rgba(20, 20, 50, 0.18);
+  --grid-line: rgba(10, 10, 25, 0.07);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+
+  --color-brand-50: #f3f0ff;
+  --color-brand-200: #d4c9ff;
+  --color-brand-300: #b9a5ff;
+  --color-brand-400: #a186fb;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7641e8;
+  --color-brand-700: #6330c9;
+  --color-brand-900: #2e1668;
+
+  --color-azure-300: #7dd3fc;
+  --color-azure-400: #38bdf8;
+  --color-azure-500: #3b82f6;
+  --color-azure-600: #2563eb;
+
+  --color-mint-400: #34d399;
+  --color-mint-500: #10b981;
+  --color-amber-ok: #f59e0b;
+  --color-rose-bad: #f43f5e;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl2: 1.25rem;
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.21, 1, 0.21, 1) both;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-pop: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -18px, 0); }
+}
+
+* { border-color: var(--border); }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in oklab, var(--color-brand-500) 40%, transparent); }
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------- Reusable surfaces ---------- */
+@utility card {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border);
+}
+
+@utility gradient-text {
+  background: linear-gradient(100deg, var(--color-brand-300), var(--color-azure-400) 60%, var(--color-brand-200));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility ring-focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in oklab, var(--color-brand-500) 65%, transparent);
+}
+
+/* Ambient background glow used on auth + shell */
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(120px);
+  opacity: 0.5;
+}
+.aurora::before {
+  width: 46rem; height: 46rem;
+  top: -18rem; left: -12rem;
+  background: radial-gradient(circle, #7641e8 0%, transparent 65%);
+  animation: var(--animate-float);
+}
+.aurora::after {
+  width: 40rem; height: 40rem;
+  bottom: -20rem; right: -14rem;
+  background: radial-gradient(circle, #2563eb 0%, transparent 65%);
+  animation: var(--animate-float);
+  animation-delay: -3.5s;
+}
+html.light .aurora::before, html.light .aurora::after { opacity: 0.22; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 37%, var(--surface) 63%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Recharts polish */
+.recharts-cartesian-axis-tick text { fill: var(--text-faint); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: var(--grid-line); }
+.recharts-default-legend { font-size: 12px; }
+.recharts-surface { overflow: visible; }
+
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+html.light input[type='date']::-webkit-calendar-picker-indicator { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Light theme needs darker gradient stops to stay readable on white. */
+html.light .gradient-text {
+  background: linear-gradient(100deg, #6330c9, #1d4ed8 55%, #7641e8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
