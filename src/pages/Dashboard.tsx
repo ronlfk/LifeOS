@@ -43,10 +43,10 @@ import {
 
 function greeting() {
   const h = new Date().getHours();
-  if (h < 5) return 'Still up';
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (h < 5) return 'עוד ער';
+  if (h < 12) return 'בוקר טוב';
+  if (h < 18) return 'צהריים טובים';
+  return 'ערב טוב';
 }
 
 export default function Dashboard() {
@@ -87,8 +87,8 @@ export default function Dashboard() {
 
   const goalsByCategory = Object.entries(
     goals.reduce<Record<string, number>>((acc, g) => {
-      acc[CATEGORY_META[g.category]?.label ?? 'Other'] =
-        (acc[CATEGORY_META[g.category]?.label ?? 'Other'] ?? 0) + 1;
+      acc[CATEGORY_META[g.category]?.label ?? 'אחר'] =
+        (acc[CATEGORY_META[g.category]?.label ?? 'אחר'] ?? 0) + 1;
       return acc;
     }, {}),
   ).map(([name_, value]) => ({ name: name_, value }));
@@ -104,7 +104,7 @@ export default function Dashboard() {
         await updateTask(user.uid, taskId, { completed: false, completedAt: null });
       }
     } catch {
-      toast.error('Could not update the task', 'Check your connection and try again.');
+      toast.error('לא הצלחנו לעדכן את המשימה', 'בדוק את החיבור ונסה שוב.');
     }
   };
 
@@ -113,7 +113,7 @@ export default function Dashboard() {
     try {
       await setHabitLog(user.uid, habitId, today, !doneToday.has(habitId));
     } catch {
-      toast.error('Could not save the check-in');
+      toast.error('לא הצלחנו לשמור את הסימון');
     }
   };
 
@@ -138,25 +138,25 @@ export default function Dashboard() {
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
               {summary.todayTasks.length === 0
-                ? 'Nothing is scheduled for today yet. Plan a few tasks and your score starts moving.'
+                ? 'עדיין לא מתוכנן כלום להיום. תכנן כמה משימות והציון שלך יתחיל לזוז.'
                 : summary.dailyCompletion === 100
-                  ? 'Every task for today is done. That is a perfect day on the board.'
-                  : `${summary.completedToday} of ${summary.todayTasks.length} tasks done today, ${summary.habitsDoneToday}/${summary.habitsTotal} habits checked in.`}
+                  ? 'כל המשימות של היום הושלמו. זה יום מושלם בלוח.'
+                  : `${summary.completedToday} מתוך ${summary.todayTasks.length} משימות הושלמו היום, ${summary.habitsDoneToday}/${summary.habitsTotal} הרגלים סומנו.`}
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               <Link to="/tasks?new=task">
                 <Button size="sm" icon={<Plus size={15} />}>
-                  Add task
+                  הוסף משימה
                 </Button>
               </Link>
               <Link to="/goals?new=goal">
                 <Button size="sm" variant="secondary" icon={<Target size={15} />}>
-                  New goal
+                  יעד חדש
                 </Button>
               </Link>
               <Link to="/finance?new=transaction">
                 <Button size="sm" variant="secondary" icon={<Wallet size={15} />}>
-                  Log income
+                  רשום הכנסה
                 </Button>
               </Link>
             </div>
@@ -165,18 +165,18 @@ export default function Dashboard() {
             <RadialProgress
               value={summary.dailyCompletion}
               size={132}
-              sublabel="Today complete"
+              sublabel="הושלם היום"
             />
             <div className="hidden flex-col gap-3 sm:flex">
               <div>
-                <p className="text-[11px] font-semibold tracking-wide text-faint uppercase">Weekly score</p>
+                <p className="text-[11px] font-semibold tracking-wide text-faint uppercase">ציון שבועי</p>
                 <p className="font-display text-xl font-semibold tabular-nums text-ink">
                   {summary.weeklyScore}
                   <span className="text-sm font-medium text-muted">/100</span>
                 </p>
               </div>
               <div>
-                <p className="text-[11px] font-semibold tracking-wide text-faint uppercase">Development</p>
+                <p className="text-[11px] font-semibold tracking-wide text-faint uppercase">התפתחות</p>
                 <p className="font-display text-xl font-semibold tabular-nums text-ink">
                   {summary.developmentProgress}%
                 </p>
@@ -189,68 +189,68 @@ export default function Dashboard() {
       {/* ---------------- stat grid ---------------- */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Active goals"
+          label="יעדים פעילים"
           value={summary.activeGoals}
           icon={<Target size={17} />}
           accent="#8b5cf6"
-          deltaLabel={`${summary.avgGoalProgress}% average progress`}
+          deltaLabel={`${summary.avgGoalProgress}% התקדמות ממוצעת`}
           footer={<ProgressBar value={summary.avgGoalProgress} />}
         />
         <StatCard
-          label="Goals completed"
+          label="יעדים שהושלמו"
           value={summary.completedGoals}
           icon={<Trophy size={17} />}
           accent="#10b981"
           deltaLabel={
             goals.length > 0
-              ? `${Math.round((summary.completedGoals / goals.length) * 100)}% of all goals`
-              : 'No goals yet'
+              ? `${Math.round((summary.completedGoals / goals.length) * 100)}% מכל היעדים`
+              : 'אין עדיין יעדים'
           }
         />
         <StatCard
-          label="Pending tasks"
+          label="משימות פתוחות"
           value={summary.pendingTasksCount}
           icon={<ListTodo size={17} />}
           accent="#3b82f6"
           deltaLabel={
-            summary.overdueCount > 0 ? `${summary.overdueCount} overdue` : 'Nothing overdue'
+            summary.overdueCount > 0 ? `${summary.overdueCount} באיחור` : 'אין איחורים'
           }
         />
         <StatCard
-          label="Current streak"
-          value={`${summary.currentStreak} ${summary.currentStreak === 1 ? 'day' : 'days'}`}
+          label="רצף נוכחי"
+          value={`${summary.currentStreak} ${summary.currentStreak === 1 ? 'יום' : 'ימים'}`}
           icon={<Flame size={17} />}
           accent="#f59e0b"
-          deltaLabel="Days above a 50 score"
+          deltaLabel="ימים מעל ציון 50"
         />
         <StatCard
-          label="Income this month"
+          label="הכנסות החודש"
           value={money(summary.monthIncome)}
           icon={<Wallet size={17} />}
           accent="#10b981"
           delta={summary.incomeGrowth}
-          deltaLabel="vs last month"
+          deltaLabel="לעומת החודש שעבר"
         />
         <StatCard
-          label="Net this month"
+          label="נטו החודש"
           value={money(summary.monthNet)}
           icon={<TrendingUp size={17} />}
           accent="#38bdf8"
-          deltaLabel={`${money(summary.monthExpenses)} expenses`}
+          deltaLabel={`${money(summary.monthExpenses)} הוצאות`}
         />
         <StatCard
-          label="Weekly productivity"
+          label="פרודוקטיביות שבועית"
           value={`${summary.weeklyScore}/100`}
           icon={<Gauge size={17} />}
           accent="#a186fb"
           footer={<ProgressBar value={summary.weeklyScore} />}
         />
         <StatCard
-          label="Development progress"
+          label="התקדמות אישית"
           value={`${summary.developmentProgress}%`}
           icon={<Sparkles size={17} />}
           accent="#ec4899"
-          deltaLabel={`${achievements.length} achievements unlocked`}
+          deltaLabel={`${achievements.length} הישגים נפתחו`}
           footer={<ProgressBar value={summary.developmentProgress} color="#ec4899" />}
         />
       </div>
@@ -259,16 +259,16 @@ export default function Dashboard() {
         <Card>
           <EmptyState
             icon={<Sparkles size={22} />}
-            title="Your dashboard is waiting for real data"
-            message="Charts here are built from your own goals, tasks, habits and transactions - nothing is simulated. Add your first items and everything fills in live."
+            title="לוח הבקרה מחכה לנתונים אמיתיים"
+            message="הגרפים כאן בנויים מהיעדים, המשימות, ההרגלים והתנועות שלך - שום דבר לא מדומה. הוסף את הפריטים הראשונים והכל יתמלא בזמן אמת."
             action={
               <div className="flex flex-wrap justify-center gap-2.5">
                 <Link to="/goals?new=goal">
-                  <Button icon={<Target size={16} />}>Create a goal</Button>
+                  <Button icon={<Target size={16} />}>צור יעד</Button>
                 </Link>
                 <Link to="/tasks?new=task">
                   <Button variant="secondary" icon={<Plus size={16} />}>
-                    Plan a task
+                    תכנן משימה
                   </Button>
                 </Link>
               </div>
@@ -281,8 +281,8 @@ export default function Dashboard() {
       <div className="grid gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader
-            title="Daily productivity"
-            subtitle="Score from tasks and habits, last 14 days"
+            title="פרודוקטיביות יומית"
+            subtitle="ציון ממשימות והרגלים, 14 הימים האחרונים"
             icon={<Gauge size={16} />}
           />
           <AreaTrend
@@ -295,8 +295,8 @@ export default function Dashboard() {
 
         <Card>
           <CardHeader
-            title="Weekly task completion"
-            subtitle="Planned against completed, last 8 weeks"
+            title="השלמת משימות שבועית"
+            subtitle="מתוכנן מול שהושלם, 8 השבועות האחרונים"
             icon={<CalendarCheck size={16} />}
           />
           <BarSeries
@@ -304,23 +304,23 @@ export default function Dashboard() {
             xKey="label"
             series={[
               { key: 'planned', name: 'Planned', color: '#2a2a3d' },
-              { key: 'completed', name: 'Completed', color: '#3b82f6' },
+              { key: 'completed', name: 'הושלמו', color: '#3b82f6' },
             ]}
           />
         </Card>
 
         <Card>
           <CardHeader
-            title="Monthly income"
-            subtitle="Income against expenses, last 12 months"
+            title="הכנסה חודשית"
+            subtitle="הכנסות מול הוצאות, 12 החודשים האחרונים"
             icon={<Wallet size={16} />}
           />
           <BarSeries
             data={months12}
             xKey="label"
             series={[
-              { key: 'income', name: 'Income', color: '#10b981' },
-              { key: 'expenses', name: 'Expenses', color: '#f43f5e' },
+              { key: 'income', name: 'הכנסות', color: '#10b981' },
+              { key: 'expenses', name: 'הוצאות', color: '#f43f5e' },
             ]}
             formatter={(v) => money(v)}
           />
@@ -328,16 +328,16 @@ export default function Dashboard() {
 
         <Card>
           <CardHeader
-            title="Financial growth"
-            subtitle="Cumulative income and net over time"
+            title="צמיחה כספית"
+            subtitle="הכנסה מצטברת ונטו לאורך זמן"
             icon={<TrendingUp size={16} />}
           />
           <LineSeries
             data={growthSeries}
             xKey="label"
             series={[
-              { key: 'totalIncome', name: 'Total income', color: '#8b5cf6' },
-              { key: 'netWorthDelta', name: 'Net', color: '#10b981' },
+              { key: 'totalIncome', name: 'סך ההכנסות', color: '#8b5cf6' },
+              { key: 'netWorthDelta', name: 'נטו', color: '#10b981' },
             ]}
             formatter={(v) => money(v)}
           />
@@ -348,8 +348,8 @@ export default function Dashboard() {
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <Card>
           <CardHeader
-            title="Today's plan"
-            subtitle={`${summary.completedToday}/${summary.todayTasks.length} complete`}
+            title="התוכנית של היום"
+            subtitle={`${summary.completedToday}/${summary.todayTasks.length} הושלמו`}
             icon={<ListTodo size={16} />}
             action={
               <Link to="/tasks">
@@ -363,12 +363,12 @@ export default function Dashboard() {
             <EmptyState
               compact
               icon={<ListTodo size={20} />}
-              title="Nothing scheduled for today"
-              message="Add a task and it shows up here instantly."
+              title="לא מתוכנן כלום להיום"
+              message="הוסף משימה והיא תופיע כאן מיד."
               action={
                 <Link to="/tasks?new=task">
                   <Button size="sm" icon={<Plus size={15} />}>
-                    Add a task
+                    הוסף משימה
                   </Button>
                 </Link>
               }
@@ -384,7 +384,7 @@ export default function Dashboard() {
                   >
                     <button
                       onClick={() => void toggleTask(task.id, !task.completed)}
-                      aria-label={task.completed ? 'Mark as not done' : 'Mark as done'}
+                      aria-label={task.completed ? 'סמן כלא בוצע' : 'סמן כבוצע'}
                       className={cn(
                         'shrink-0 cursor-pointer transition-transform active:scale-90',
                         task.completed ? 'text-mint-400' : 'text-faint hover:text-brand-300',
@@ -406,7 +406,7 @@ export default function Dashboard() {
                         {task.category ? <span>{task.category}</span> : null}
                         {task.goalId ? (
                           <span className="text-brand-300">
-                            {goals.find((g) => g.id === task.goalId)?.title ?? 'Linked goal'}
+                            {goals.find((g) => g.id === task.goalId)?.title ?? 'יעד מקושר'}
                           </span>
                         ) : null}
                       </div>
@@ -424,13 +424,13 @@ export default function Dashboard() {
         <div className="flex flex-col gap-4">
           <Card>
             <CardHeader
-              title="Habits today"
-              subtitle={`${summary.habitsDoneToday}/${activeHabits.length} checked in`}
+              title="הרגלים היום"
+              subtitle={`${summary.habitsDoneToday}/${activeHabits.length} סומנו`}
               icon={<CalendarCheck size={16} />}
               action={
                 <Link to="/habits">
                   <Button variant="ghost" size="sm" icon={<ArrowRight size={15} />}>
-                    All
+                    הכל
                   </Button>
                 </Link>
               }
@@ -439,12 +439,12 @@ export default function Dashboard() {
               <EmptyState
                 compact
                 icon={<CalendarCheck size={20} />}
-                title="No habits yet"
-                message="Track reading, training, deep work - anything you repeat."
+                title="אין עדיין הרגלים"
+                message="עקוב אחרי קריאה, אימון, עבודה עמוקה - כל מה שחוזר על עצמו."
                 action={
                   <Link to="/habits?new=habit">
                     <Button size="sm" icon={<Plus size={15} />}>
-                      Add a habit
+                      הוסף הרגל
                     </Button>
                   </Link>
                 }
@@ -458,7 +458,7 @@ export default function Dashboard() {
                       <button
                         onClick={() => void toggleHabit(habit.id)}
                         className={cn(
-                          'flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200',
+                          'flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-start transition-all duration-200',
                           done
                             ? 'border-mint-500/35 bg-mint-500/8'
                             : 'border-line bg-surface-2/60 hover:border-line-strong',
@@ -487,9 +487,9 @@ export default function Dashboard() {
           </Card>
 
           <Card>
-            <CardHeader title="Goals by category" subtitle="Where your focus sits" icon={<Target size={16} />} />
+            <CardHeader title="יעדים לפי קטגוריה" subtitle="איפה הפוקוס שלך יושב" icon={<Target size={16} />} />
             {goalsByCategory.length === 0 ? (
-              <EmptyState compact icon={<Target size={20} />} title="No goals yet" />
+              <EmptyState compact icon={<Target size={20} />} title="אין עדיין יעדים" />
             ) : (
               <DonutChart
                 data={goalsByCategory}
@@ -505,13 +505,13 @@ export default function Dashboard() {
       {upcomingGoals.length > 0 ? (
         <Card>
           <CardHeader
-            title="Closest deadlines"
-            subtitle="Active goals sorted by target date"
+            title="תאריכי היעד הקרובים"
+            subtitle="יעדים פעילים ממוינים לפי תאריך יעד"
             icon={<Target size={16} />}
             action={
               <Link to="/goals">
                 <Button variant="ghost" size="sm" icon={<ArrowRight size={15} />}>
-                  All goals
+                  כל היעדים
                 </Button>
               </Link>
             }
@@ -538,10 +538,10 @@ export default function Dashboard() {
                   </div>
                   <p className="mt-2.5 text-[11px] text-faint">
                     {left < 0
-                      ? `${Math.abs(left)} days past target`
+                      ? `${Math.abs(left)} ימים אחרי תאריך היעד`
                       : left === 0
-                        ? 'Target date is today'
-                        : `${left} days left`}
+                        ? 'תאריך היעד הוא היום'
+                        : `נותרו ${left} ימים`}
                   </p>
                 </Link>
               );

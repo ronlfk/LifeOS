@@ -141,14 +141,14 @@ export default function Goals() {
   const save = async () => {
     if (!user) return;
     setFormError('');
-    if (form.title.trim().length < 2) return setFormError('Give the goal a title.');
-    if (!form.targetDate) return setFormError('Pick a target date.');
+    if (form.title.trim().length < 2) return setFormError('תן ליעד כותרת.');
+    if (!form.targetDate) return setFormError('בחר תאריך יעד.');
     const target = Number(form.targetValue);
     const current = Number(form.currentValue || 0);
     if (form.targetValue !== '' && (!Number.isFinite(target) || target < 0))
-      return setFormError('The numeric target must be a positive number.');
+      return setFormError('היעד המספרי חייב להיות מספר חיובי.');
     if (form.currentValue !== '' && (!Number.isFinite(current) || current < 0))
-      return setFormError('Current progress must be a positive number.');
+      return setFormError('ההתקדמות הנוכחית חייבת להיות מספר חיובי.');
 
     setSaving(true);
     try {
@@ -165,22 +165,22 @@ export default function Goals() {
       };
       if (editing) {
         await updateGoal(user.uid, editing.id, payload);
-        toast.success('Goal updated');
+        toast.success('היעד עודכן');
       } else {
         await createGoal(user.uid, {
           ...payload,
           status: 'active',
           history:
             payload.currentValue > 0
-              ? [{ date: todayKey(), value: payload.currentValue, note: 'Starting point' }]
+              ? [{ date: todayKey(), value: payload.currentValue, note: 'נקודת התחלה' }]
               : [],
           completedAt: null,
         });
-        toast.success('Goal created', 'It now appears on your dashboard.');
+        toast.success('היעד נוצר', 'הוא מופיע עכשיו בלוח הבקרה שלך.');
       }
       setFormOpen(false);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Could not save the goal.');
+      setFormError(err instanceof Error ? err.message : 'לא הצלחנו לשמור את היעד.');
     } finally {
       setSaving(false);
     }
@@ -190,7 +190,7 @@ export default function Goals() {
     if (!user || !progressFor) return;
     const value = Number(progressValue);
     if (!Number.isFinite(value) || value < 0) {
-      toast.error('Enter a valid number');
+      toast.error('הזן מספר תקין');
       return;
     }
     setWorking(true);
@@ -210,14 +210,14 @@ export default function Goals() {
           : {}),
       });
       toast.success(
-        reachedTarget ? 'Goal reached' : 'Progress saved',
-        reachedTarget ? 'Marked as completed - well done.' : undefined,
+        reachedTarget ? 'היעד הושג' : 'ההתקדמות נשמרה',
+        reachedTarget ? 'סומן כהושלם - כל הכבוד.' : undefined,
       );
       setProgressFor(null);
       setProgressValue('');
       setProgressNote('');
     } catch {
-      toast.error('Could not save the progress');
+      toast.error('לא הצלחנו לשמור את ההתקדמות');
     } finally {
       setWorking(false);
     }
@@ -232,10 +232,10 @@ export default function Goals() {
         ...(next === 'completed' && goal.targetValue > 0 ? { currentValue: goal.targetValue } : {}),
       });
       toast.success(
-        next === 'completed' ? 'Goal completed' : next === 'archived' ? 'Goal archived' : 'Goal reopened',
+        next === 'completed' ? 'היעד הושלם' : next === 'archived' ? 'היעד הועבר לארכיון' : 'היעד נפתח מחדש',
       );
     } catch {
-      toast.error('Could not update the goal');
+      toast.error('לא הצלחנו לעדכן את היעד');
     }
   };
 
@@ -244,10 +244,10 @@ export default function Goals() {
     setWorking(true);
     try {
       await deleteGoal(user.uid, deleteTarget.id);
-      toast.success('Goal deleted');
+      toast.success('היעד נמחק');
       setDeleteTarget(null);
     } catch {
-      toast.error('Could not delete the goal');
+      toast.error('לא הצלחנו למחוק את היעד');
     } finally {
       setWorking(false);
     }
@@ -256,32 +256,32 @@ export default function Goals() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Goals & life objectives"
-        subtitle="Every objective, how far along it is and how long is left."
+        title="יעדים ומטרות חיים"
+        subtitle="כל מטרה, כמה התקדמת בה וכמה זמן נשאר."
         action={
           <Button icon={<Plus size={16} />} onClick={openCreate}>
-            New goal
+            יעד חדש
           </Button>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Active goals" value={stats.active} icon={<Target size={17} />} accent="#8b5cf6" />
+        <StatCard label="יעדים פעילים" value={stats.active} icon={<Target size={17} />} accent="#8b5cf6" />
         <StatCard
-          label="Completed"
+          label="הושלמו"
           value={stats.completed}
           icon={<CheckCircle2 size={17} />}
           accent="#10b981"
         />
         <StatCard
-          label="Average progress"
+          label="התקדמות ממוצעת"
           value={`${stats.avg}%`}
           icon={<TrendingUp size={17} />}
           accent="#3b82f6"
           footer={<ProgressBar value={stats.avg} />}
         />
         <StatCard
-          label="Due within 14 days"
+          label="בתוך 14 יום"
           value={stats.nearDeadline}
           icon={<History size={17} />}
           accent="#f59e0b"
@@ -291,15 +291,15 @@ export default function Goals() {
       {goals.length > 0 ? (
         <div className="grid gap-4 xl:grid-cols-2">
           <Card>
-            <CardHeader title="Goals completed per month" subtitle="Last 12 months" icon={<CheckCircle2 size={16} />} />
+            <CardHeader title="יעדים שהושלמו בחודש" subtitle="12 החודשים האחרונים" icon={<CheckCircle2 size={16} />} />
             <BarSeries
               data={months12}
               xKey="label"
-              series={[{ key: 'goalsCompleted', name: 'Completed', color: '#10b981' }]}
+              series={[{ key: 'goalsCompleted', name: 'הושלמו', color: '#10b981' }]}
             />
           </Card>
           <Card>
-            <CardHeader title="Distribution by category" subtitle="All goals" icon={<Target size={16} />} />
+            <CardHeader title="התפלגות לפי קטגוריה" subtitle="כל היעדים" icon={<Target size={16} />} />
             <DonutChart data={byCategory} height={240} centerValue={String(goals.length)} centerLabel="goals" />
           </Card>
         </div>
@@ -310,27 +310,27 @@ export default function Goals() {
           value={status}
           onChange={setStatus}
           options={[
-            { value: 'active', label: 'Active' },
-            { value: 'completed', label: 'Completed' },
-            { value: 'archived', label: 'Archived' },
-            { value: 'all', label: 'All' },
+            { value: 'active', label: 'פעילים' },
+            { value: 'completed', label: 'הושלמו' },
+            { value: 'archived', label: 'בארכיון' },
+            { value: 'all', label: 'הכל' },
           ]}
         />
         <Select
           value={category}
           onChange={(e) => setCategory(e.target.value as GoalCategory | 'all')}
           className="w-auto min-w-44"
-          aria-label="Filter by category"
+          aria-label="סינון לפי קטגוריה"
         >
-          <option value="all">All categories</option>
+          <option value="all">כל הקטגוריות</option>
           {GOAL_CATEGORIES.map((c) => (
             <option key={c} value={c}>
               {CATEGORY_META[c].label}
             </option>
           ))}
         </Select>
-        <span className="ml-auto text-xs text-faint">
-          {filtered.length} {filtered.length === 1 ? 'goal' : 'goals'}
+        <span className="ms-auto text-xs text-faint">
+          {filtered.length} {filtered.length === 1 ? 'יעד' : 'יעדים'}
         </span>
       </div>
 
@@ -338,16 +338,16 @@ export default function Goals() {
         <Card>
           <EmptyState
             icon={<Target size={22} />}
-            title={goals.length === 0 ? 'No goals yet' : 'Nothing matches this filter'}
+            title={goals.length === 0 ? 'אין עדיין יעדים' : 'שום דבר לא תואם לסינון הזה'}
             message={
               goals.length === 0
-                ? 'Define what you are aiming at, give it a number and a date, and track it honestly.'
-                : 'Try a different status or category.'
+                ? 'הגדר למה אתה מכוון, תן לזה מספר ותאריך, ועקוב בכנות.'
+                : 'נסה סטטוס או קטגוריה אחרים.'
             }
             action={
               goals.length === 0 ? (
                 <Button icon={<Plus size={16} />} onClick={openCreate}>
-                  Create your first goal
+                  צור את היעד הראשון שלך
                 </Button>
               ) : null
             }
@@ -376,7 +376,7 @@ export default function Goals() {
                           color={goal.status === 'completed' ? '#10b981' : '#8f8fa8'}
                           tint={goal.status === 'completed' ? 'rgba(16,185,129,0.14)' : undefined}
                         >
-                          {goal.status === 'completed' ? 'Completed' : 'Archived'}
+                          {goal.status === 'completed' ? 'הושלמו' : 'בארכיון'}
                         </Badge>
                       ) : null}
                     </div>
@@ -394,7 +394,7 @@ export default function Goals() {
                     <span className="text-xs text-muted">
                       {goal.targetValue > 0
                         ? `${formatNumber(goal.currentValue)} / ${formatNumber(goal.targetValue)}${goal.unit ? ` ${goal.unit}` : ''}`
-                        : 'No numeric target'}
+                        : 'אין יעד מספרי'}
                     </span>
                     <span className="font-display text-sm font-semibold tabular-nums text-ink">
                       {progress}%
@@ -405,14 +405,14 @@ export default function Goals() {
 
                 {goal.successCriteria ? (
                   <p className="mt-3 rounded-xl border border-line bg-surface-2/60 px-3 py-2 text-[12px] leading-relaxed text-muted">
-                    <span className="font-semibold text-ink">Done when: </span>
+                    <span className="font-semibold text-ink">בוצע כאשר: </span>
                     {goal.successCriteria}
                   </p>
                 ) : null}
 
                 <div className="mt-4 flex items-center justify-between gap-2 text-[11px] text-faint">
                   <span>
-                    {goal.targetDate ? format(new Date(goal.targetDate), 'd MMM yyyy') : 'No date'}
+                    {goal.targetDate ? format(new Date(goal.targetDate), 'd MMM yyyy') : 'אין תאריך'}
                   </span>
                   {goal.status === 'active' && goal.targetDate ? (
                     <span
@@ -422,10 +422,10 @@ export default function Goals() {
                       )}
                     >
                       {left < 0
-                        ? `${Math.abs(left)} days overdue`
+                        ? `${Math.abs(left)} ימים באיחור`
                         : left === 0
-                          ? 'Due today'
-                          : `${left} days left`}
+                          ? 'לתאריך היום'
+                          : `נותרו ${left} ימים`}
                     </span>
                   ) : null}
                 </div>
@@ -464,25 +464,25 @@ export default function Goals() {
                       Reopen
                     </Button>
                   )}
-                  <div className="ml-auto flex gap-1">
+                  <div className="ms-auto flex gap-1">
                     {(goal.history ?? []).length > 0 ? (
                       <Button
                         size="icon"
                         variant="ghost"
-                        aria-label="Progress history"
+                        aria-label="היסטוריית התקדמות"
                         onClick={() => setHistoryFor(goal)}
                       >
                         <History size={15} />
                       </Button>
                     ) : null}
-                    <Button size="icon" variant="ghost" aria-label="Edit goal" onClick={() => openEdit(goal)}>
+                    <Button size="icon" variant="ghost" aria-label="ערוך יעד" onClick={() => openEdit(goal)}>
                       <Pencil size={15} />
                     </Button>
                     {goal.status !== 'archived' ? (
                       <Button
                         size="icon"
                         variant="ghost"
-                        aria-label="Archive goal"
+                        aria-label="העבר לארכיון"
                         onClick={() => void setStatusOf(goal, 'archived')}
                       >
                         <Archive size={15} />
@@ -491,7 +491,7 @@ export default function Goals() {
                     <Button
                       size="icon"
                       variant="ghost"
-                      aria-label="Delete goal"
+                      aria-label="מחק יעד"
                       className="text-rose-bad hover:bg-rose-bad/10"
                       onClick={() => setDeleteTarget(goal)}
                     >
@@ -509,38 +509,38 @@ export default function Goals() {
       <Modal
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        title={editing ? 'Edit goal' : 'New goal'}
-        description="Measurable targets beat vague intentions."
+        title={editing ? 'ערוך יעד' : 'יעד חדש'}
+        description="יעדים מדידים מנצחים כוונות מעורפלות."
         footer={
           <>
             <Button variant="secondary" onClick={() => setFormOpen(false)}>
               Cancel
             </Button>
             <Button onClick={() => void save()} loading={saving}>
-              {editing ? 'Save changes' : 'Create goal'}
+              {editing ? 'שמור שינויים' : 'צור יעד'}
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
-          <Field label="Title" required htmlFor="goal-title">
+          <Field label="כותרת" required htmlFor="goal-title">
             <Input
               id="goal-title"
-              placeholder="Reach 20,000 monthly revenue"
+              placeholder="להגיע ל-20,000 הכנסה חודשית"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
             />
           </Field>
-          <Field label="Description" htmlFor="goal-desc">
+          <Field label="תיאור" htmlFor="goal-desc">
             <Textarea
               id="goal-desc"
-              placeholder="Why this matters and how you plan to get there."
+              placeholder="למה זה חשוב ואיך אתה מתכנן להגיע לשם."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Category" htmlFor="goal-cat">
+            <Field label="קטגוריה" htmlFor="goal-cat">
               <Select
                 id="goal-cat"
                 value={form.category}
@@ -553,7 +553,7 @@ export default function Goals() {
                 ))}
               </Select>
             </Field>
-            <Field label="Priority" htmlFor="goal-prio">
+            <Field label="עדיפות" htmlFor="goal-prio">
               <Select
                 id="goal-prio"
                 value={form.priority}
@@ -568,7 +568,7 @@ export default function Goals() {
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Field label="Target date" required htmlFor="goal-date">
+            <Field label="תאריך יעד" required htmlFor="goal-date">
               <Input
                 id="goal-date"
                 type="date"
@@ -576,7 +576,7 @@ export default function Goals() {
                 onChange={(e) => setForm({ ...form, targetDate: e.target.value })}
               />
             </Field>
-            <Field label="Target value" hint="optional" htmlFor="goal-target">
+            <Field label="ערך יעד" hint="לא חובה" htmlFor="goal-target">
               <Input
                 id="goal-target"
                 type="number"
@@ -587,17 +587,17 @@ export default function Goals() {
                 onChange={(e) => setForm({ ...form, targetValue: e.target.value })}
               />
             </Field>
-            <Field label="Unit" hint="optional" htmlFor="goal-unit">
+            <Field label="יחידה" hint="לא חובה" htmlFor="goal-unit">
               <Input
                 id="goal-unit"
-                placeholder="ILS / km / books"
+                placeholder="ש״ח / ק״מ / ספרים"
                 value={form.unit}
                 onChange={(e) => setForm({ ...form, unit: e.target.value })}
               />
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Current progress" htmlFor="goal-current">
+            <Field label="התקדמות נוכחית" htmlFor="goal-current">
               <Input
                 id="goal-current"
                 type="number"
@@ -608,10 +608,10 @@ export default function Goals() {
                 onChange={(e) => setForm({ ...form, currentValue: e.target.value })}
               />
             </Field>
-            <Field label="Success criteria" hint="how you know it is done" htmlFor="goal-crit">
+            <Field label="קריטריון הצלחה" hint="איך תדע שזה הושלם" htmlFor="goal-crit">
               <Input
                 id="goal-crit"
-                placeholder="3 months above 20k revenue"
+                placeholder="3 חודשים מעל 20 אלף הכנסה"
                 value={form.successCriteria}
                 onChange={(e) => setForm({ ...form, successCriteria: e.target.value })}
               />
@@ -629,7 +629,7 @@ export default function Goals() {
       <Modal
         open={Boolean(progressFor)}
         onClose={() => setProgressFor(null)}
-        title="Update progress"
+        title="עדכן התקדמות"
         description={progressFor?.title}
         size="sm"
         footer={
@@ -638,14 +638,14 @@ export default function Goals() {
               Cancel
             </Button>
             <Button onClick={() => void submitProgress()} loading={working}>
-              Save progress
+              שמור התקדמות
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
           <Field
-            label="Current value"
+            label="ערך נוכחי"
             hint={
               progressFor && progressFor.targetValue > 0
                 ? `target ${formatNumber(progressFor.targetValue)}${progressFor.unit ? ` ${progressFor.unit}` : ''}`
@@ -662,10 +662,10 @@ export default function Goals() {
               onChange={(e) => setProgressValue(e.target.value)}
             />
           </Field>
-          <Field label="Note" hint="optional" htmlFor="prog-note">
+          <Field label="הערה" hint="לא חובה" htmlFor="prog-note">
             <Input
               id="prog-note"
-              placeholder="What moved it forward?"
+              placeholder="מה קידם את זה?"
               value={progressNote}
               onChange={(e) => setProgressNote(e.target.value)}
             />
@@ -685,7 +685,7 @@ export default function Goals() {
       <Modal
         open={Boolean(historyFor)}
         onClose={() => setHistoryFor(null)}
-        title="Progress history"
+        title="היסטוריית התקדמות"
         description={historyFor?.title}
         size="sm"
       >
@@ -714,8 +714,8 @@ export default function Goals() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}
-        title="Delete this goal?"
-        message={`"${deleteTarget?.title ?? ''}" and its progress history will be permanently removed. This cannot be undone.`}
+        title="למחוק את היעד הזה?"
+        message={`"${deleteTarget?.title ?? ''}" והיסטוריית ההתקדמות שלו יימחקו לצמיתות. אי אפשר לבטל את זה.`}
         loading={working}
       />
     </div>

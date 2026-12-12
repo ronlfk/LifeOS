@@ -31,8 +31,8 @@ export interface AchievementDef {
 export const ACHIEVEMENTS: AchievementDef[] = [
   {
     key: 'first-goal',
-    title: 'First Goal Completed',
-    description: 'Finish your very first goal.',
+    title: 'היעד הראשון הושלם',
+    description: 'השלם את היעד הראשון שלך.',
     icon: 'Target',
     tier: 'bronze',
     group: 'goals',
@@ -41,8 +41,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'goals-5',
-    title: 'Goal Getter',
-    description: 'Complete 5 goals.',
+    title: 'משיג יעדים',
+    description: 'השלם 5 יעדים.',
     icon: 'Flag',
     tier: 'silver',
     group: 'goals',
@@ -51,8 +51,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'goals-25',
-    title: 'Relentless',
-    description: 'Complete 25 goals.',
+    title: 'בלי לעצור',
+    description: 'השלם 25 יעדים.',
     icon: 'Trophy',
     tier: 'platinum',
     group: 'goals',
@@ -61,8 +61,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'tasks-10',
-    title: 'Getting Started',
-    description: 'Complete 10 tasks.',
+    title: 'יוצאים לדרך',
+    description: 'השלם 10 משימות.',
     icon: 'CheckCheck',
     tier: 'bronze',
     group: 'tasks',
@@ -71,8 +71,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'tasks-100',
-    title: '100 Tasks Done',
-    description: 'Complete 100 tasks.',
+    title: '100 משימות הושלמו',
+    description: 'השלם 100 משימות.',
     icon: 'ListChecks',
     tier: 'gold',
     group: 'tasks',
@@ -81,8 +81,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'tasks-500',
-    title: 'Execution Machine',
-    description: 'Complete 500 tasks.',
+    title: 'מכונת ביצוע',
+    description: 'השלם 500 משימות.',
     icon: 'Zap',
     tier: 'platinum',
     group: 'tasks',
@@ -91,8 +91,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'planner-25',
-    title: 'The Planner',
-    description: 'Plan 25 tasks.',
+    title: 'המתכנן',
+    description: 'תכנן 25 משימות.',
     icon: 'CalendarPlus',
     tier: 'bronze',
     group: 'tasks',
@@ -101,8 +101,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'perfect-day',
-    title: 'Perfect Day',
-    description: 'Finish a day with 100% of your tasks done.',
+    title: 'יום מושלם',
+    description: 'סיים יום עם 100% מהמשימות שהושלמו.',
     icon: 'Sun',
     tier: 'silver',
     group: 'tasks',
@@ -111,8 +111,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'streak-7',
-    title: '7-Day Productivity Streak',
-    description: 'Stay productive 7 days in a row.',
+    title: 'רצף פרודוקטיביות של 7 ימים',
+    description: 'שמור על פרודוקטיביות 7 ימים ברציפות.',
     icon: 'Flame',
     tier: 'silver',
     group: 'growth',
@@ -121,8 +121,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'streak-30',
-    title: '30-Day Productivity Streak',
-    description: 'Stay productive 30 days in a row.',
+    title: 'רצף פרודוקטיביות של 30 יום',
+    description: 'שמור על פרודוקטיביות 30 יום ברציפות.',
     icon: 'Rocket',
     tier: 'gold',
     group: 'growth',
@@ -131,8 +131,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'habit-builder',
-    title: 'Habit Builder',
-    description: 'Track 5 habits at once.',
+    title: 'בונה הרגלים',
+    description: 'עקוב אחרי 5 הרגלים במקביל.',
     icon: 'Sprout',
     tier: 'bronze',
     group: 'habits',
@@ -141,8 +141,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'habit-streak-7',
-    title: '7-Day Habit Streak',
-    description: 'Keep a single habit for 7 days straight.',
+    title: 'רצף הרגלים של 7 ימים',
+    description: 'שמור על הרגל אחד 7 ימים ברציפות.',
     icon: 'Repeat',
     tier: 'bronze',
     group: 'habits',
@@ -151,8 +151,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'habit-streak-30',
-    title: '30-Day Habit Streak',
-    description: 'Keep a single habit for 30 days straight.',
+    title: 'רצף הרגלים של 30 יום',
+    description: 'שמור על הרגל אחד 30 יום ברציפות.',
     icon: 'Award',
     tier: 'gold',
     group: 'habits',
@@ -161,8 +161,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'habit-100',
-    title: 'Century of Check-ins',
-    description: 'Log 100 habit check-ins.',
+    title: 'מאה סימונים',
+    description: 'רשום 100 סימוני הרגלים.',
     icon: 'CalendarCheck',
     tier: 'silver',
     group: 'habits',
@@ -171,8 +171,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'first-income',
-    title: 'First Income Logged',
-    description: 'Record your first income transaction.',
+    title: 'ההכנסה הראשונה נרשמה',
+    description: 'רשום את תנועת ההכנסה הראשונה שלך.',
     icon: 'Banknote',
     tier: 'bronze',
     group: 'finance',
@@ -181,8 +181,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'income-1k',
-    title: 'First Financial Milestone',
-    description: 'Reach 1,000 in tracked income.',
+    title: 'אבן הדרך הכספית הראשונה',
+    description: 'הגע ל-1,000 בהכנסות שנרשמו.',
     icon: 'Coins',
     tier: 'bronze',
     group: 'finance',
@@ -191,8 +191,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'income-10k',
-    title: 'Five Figures',
-    description: 'Reach 10,000 in tracked income.',
+    title: 'חמש ספרות',
+    description: 'הגע ל-10,000 בהכנסות שנרשמו.',
     icon: 'PiggyBank',
     tier: 'silver',
     group: 'finance',
@@ -201,8 +201,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'income-100k',
-    title: 'Six Figures',
-    description: 'Reach 100,000 in tracked income.',
+    title: 'שש ספרות',
+    description: 'הגע ל-100,000 בהכנסות שנרשמו.',
     icon: 'Gem',
     tier: 'platinum',
     group: 'finance',
@@ -211,8 +211,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'income-record',
-    title: 'Monthly Income Record',
-    description: 'Beat your previous best month of income.',
+    title: 'שיא הכנסה חודשית',
+    description: 'שבור את חודש ההכנסה הטוב ביותר שלך.',
     icon: 'TrendingUp',
     tier: 'gold',
     group: 'finance',
@@ -221,8 +221,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     key: 'milestone-3',
-    title: 'Growth Mindset',
-    description: 'Reach 3 personal development milestones.',
+    title: 'תפיסת צמיחה',
+    description: 'הגע ל-3 אבני דרך בהתפתחות אישית.',
     icon: 'Mountain',
     tier: 'silver',
     group: 'growth',
@@ -232,10 +232,10 @@ export const ACHIEVEMENTS: AchievementDef[] = [
 ];
 
 export const TIER_STYLE: Record<AchievementTier, { ring: string; glow: string; label: string }> = {
-  bronze: { ring: '#d08a52', glow: 'rgba(208,138,82,0.22)', label: 'Bronze' },
-  silver: { ring: '#b9c2d0', glow: 'rgba(185,194,208,0.2)', label: 'Silver' },
-  gold: { ring: '#f0b429', glow: 'rgba(240,180,41,0.22)', label: 'Gold' },
-  platinum: { ring: '#a186fb', glow: 'rgba(161,134,251,0.26)', label: 'Platinum' },
+  bronze: { ring: '#d08a52', glow: 'rgba(208,138,82,0.22)', label: 'ארד' },
+  silver: { ring: '#b9c2d0', glow: 'rgba(185,194,208,0.2)', label: 'כסף' },
+  gold: { ring: '#f0b429', glow: 'rgba(240,180,41,0.22)', label: 'זהב' },
+  platinum: { ring: '#a186fb', glow: 'rgba(161,134,251,0.26)', label: 'פלטינה' },
 };
 
 export function evaluateAchievements(signals: AchievementSignals): string[] {

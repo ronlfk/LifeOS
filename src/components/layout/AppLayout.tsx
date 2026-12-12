@@ -13,7 +13,7 @@ export function AppLayout() {
     <div className="aurora min-h-screen bg-bg">
       <Sidebar />
       <MobileSidebar open={navOpen} onClose={() => setNavOpen(false)} />
-      <div className="relative z-10 lg:pl-66">
+      <div className="relative z-10 lg:ps-66">
         <Topbar onOpenNav={() => setNavOpen(true)} />
         <main className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
           {error ? <ErrorBanner message={error} /> : null}

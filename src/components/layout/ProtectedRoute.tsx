@@ -13,7 +13,7 @@ export function ProtectedRoute() {
 
 export function PublicOnlyRoute() {
   const { user, loading } = useAuth();
-  if (loading) return <FullScreenLoader label="Checking your session" />;
+  if (loading) return <FullScreenLoader label="בודק את החיבור שלך" />;
   if (user) return <Navigate to="/" replace />;
   return <Outlet />;
 }

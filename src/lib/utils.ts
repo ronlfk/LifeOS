@@ -59,18 +59,18 @@ export function nextOccurrence(dueDate: string, repeat: RepeatRule): string | nu
 export function friendlyDate(key: string): string {
   if (!key) return '-';
   const diff = differenceInCalendarDays(parseISO(key), new Date());
-  if (diff === 0) return 'Today';
-  if (diff === 1) return 'Tomorrow';
-  if (diff === -1) return 'Yesterday';
+  if (diff === 0) return 'היום';
+  if (diff === 1) return 'מחר';
+  if (diff === -1) return 'אתמול';
   return format(parseISO(key), 'd MMM yyyy');
 }
 
 /* ---------------------------- numbers ---------------------------- */
 
 export const CURRENCIES: Record<Currency, { symbol: string; locale: string; label: string }> = {
-  ILS: { symbol: '₪', locale: 'he-IL', label: 'Israeli Shekel' },
-  USD: { symbol: '$', locale: 'en-US', label: 'US Dollar' },
-  EUR: { symbol: '€', locale: 'de-DE', label: 'Euro' },
+  ILS: { symbol: '₪', locale: 'he-IL', label: 'שקל חדש' },
+  USD: { symbol: '$', locale: 'en-US', label: 'דולר אמריקאי' },
+  EUR: { symbol: '€', locale: 'de-DE', label: 'אירו' },
 };
 
 export function formatMoney(value: number, currency: Currency = 'ILS', compact = false): string {
@@ -104,21 +104,21 @@ export const clamp = (v: number, min: number, max: number) => Math.min(max, Math
 /* --------------------------- metadata ---------------------------- */
 
 export const CATEGORY_META: Record<GoalCategory, { label: string; color: string; tint: string }> = {
-  financial: { label: 'Financial', color: '#10b981', tint: 'rgba(16,185,129,0.14)' },
-  business: { label: 'Business', color: '#8b5cf6', tint: 'rgba(139,92,246,0.16)' },
-  career: { label: 'Career', color: '#3b82f6', tint: 'rgba(59,130,246,0.16)' },
-  health: { label: 'Health & Fitness', color: '#f43f5e', tint: 'rgba(244,63,94,0.14)' },
-  learning: { label: 'Learning', color: '#38bdf8', tint: 'rgba(56,189,248,0.14)' },
-  personal: { label: 'Personal Development', color: '#f59e0b', tint: 'rgba(245,158,11,0.14)' },
-  lifestyle: { label: 'Lifestyle', color: '#ec4899', tint: 'rgba(236,72,153,0.14)' },
-  other: { label: 'Other', color: '#94a3b8', tint: 'rgba(148,163,184,0.14)' },
+  financial: { label: 'כספים', color: '#10b981', tint: 'rgba(16,185,129,0.14)' },
+  business: { label: 'עסקים', color: '#8b5cf6', tint: 'rgba(139,92,246,0.16)' },
+  career: { label: 'קריירה', color: '#3b82f6', tint: 'rgba(59,130,246,0.16)' },
+  health: { label: 'בריאות וכושר', color: '#f43f5e', tint: 'rgba(244,63,94,0.14)' },
+  learning: { label: 'למידה', color: '#38bdf8', tint: 'rgba(56,189,248,0.14)' },
+  personal: { label: 'התפתחות אישית', color: '#f59e0b', tint: 'rgba(245,158,11,0.14)' },
+  lifestyle: { label: 'אורח חיים', color: '#ec4899', tint: 'rgba(236,72,153,0.14)' },
+  other: { label: 'אחר', color: '#94a3b8', tint: 'rgba(148,163,184,0.14)' },
 };
 
 export const PRIORITY_META: Record<Priority, { label: string; color: string; tint: string; weight: number }> = {
-  low: { label: 'Low', color: '#94a3b8', tint: 'rgba(148,163,184,0.14)', weight: 1 },
-  medium: { label: 'Medium', color: '#38bdf8', tint: 'rgba(56,189,248,0.14)', weight: 2 },
-  high: { label: 'High', color: '#f59e0b', tint: 'rgba(245,158,11,0.16)', weight: 3 },
-  critical: { label: 'Critical', color: '#f43f5e', tint: 'rgba(244,63,94,0.16)', weight: 4 },
+  low: { label: 'נמוכה', color: '#94a3b8', tint: 'rgba(148,163,184,0.14)', weight: 1 },
+  medium: { label: 'בינונית', color: '#38bdf8', tint: 'rgba(56,189,248,0.14)', weight: 2 },
+  high: { label: 'גבוהה', color: '#f59e0b', tint: 'rgba(245,158,11,0.16)', weight: 3 },
+  critical: { label: 'קריטית', color: '#f43f5e', tint: 'rgba(244,63,94,0.16)', weight: 4 },
 };
 
 export const CHART_COLORS = [
@@ -169,20 +169,20 @@ export function downloadFile(filename: string, content: string, mime = 'text/pla
 
 export function authErrorMessage(code: string): string {
   const map: Record<string, string> = {
-    'auth/invalid-email': 'That email address does not look valid.',
-    'auth/user-disabled': 'This account has been disabled.',
-    'auth/user-not-found': 'No account found with that email.',
-    'auth/wrong-password': 'Incorrect email or password.',
-    'auth/invalid-credential': 'Incorrect email or password.',
-    'auth/email-already-in-use': 'An account with this email already exists.',
-    'auth/weak-password': 'Password should be at least 6 characters.',
-    'auth/too-many-requests': 'Too many attempts. Please try again in a few minutes.',
-    'auth/popup-closed-by-user': 'The Google sign-in window was closed.',
-    'auth/popup-blocked': 'Your browser blocked the sign-in popup. Allow popups and retry.',
-    'auth/cancelled-popup-request': 'Sign-in was cancelled.',
-    'auth/network-request-failed': 'Network error. Check your connection and try again.',
-    'auth/operation-not-allowed': 'This sign-in method is not enabled in Firebase Console.',
-    'auth/unauthorized-domain': 'This domain is not authorised in Firebase Authentication settings.',
+    'auth/invalid-email': 'כתובת האימייל לא נראית תקינה.',
+    'auth/user-disabled': 'החשבון הזה הושבת.',
+    'auth/user-not-found': 'לא נמצא חשבון עם האימייל הזה.',
+    'auth/wrong-password': 'האימייל או הסיסמה שגויים.',
+    'auth/invalid-credential': 'האימייל או הסיסמה שגויים.',
+    'auth/email-already-in-use': 'כבר קיים חשבון עם האימייל הזה.',
+    'auth/weak-password': 'הסיסמה צריכה להיות באורך 6 תווים לפחות.',
+    'auth/too-many-requests': 'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.',
+    'auth/popup-closed-by-user': 'חלון ההתחברות של Google נסגר.',
+    'auth/popup-blocked': 'הדפדפן חסם את חלון ההתחברות. אפשר חלונות קופצים ונסה שוב.',
+    'auth/cancelled-popup-request': 'ההתחברות בוטלה.',
+    'auth/network-request-failed': 'שגיאת רשת. בדוק את החיבור ונסה שוב.',
+    'auth/operation-not-allowed': 'שיטת ההתחברות הזו לא מופעלת בקונסולת Firebase.',
+    'auth/unauthorized-domain': 'הדומיין הזה לא מאושר בהגדרות Firebase Authentication.',
   };
-  return map[code] ?? 'Something went wrong. Please try again.';
+  return map[code] ?? 'משהו השתבש. נסה שוב.';
 }

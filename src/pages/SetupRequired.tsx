@@ -13,24 +13,24 @@ VITE_OWNER_EMAIL=`;
 
 const STEPS = [
   {
-    title: 'Create a Firebase project',
-    body: 'Open the Firebase console and create a project (or pick an existing one).',
+    title: 'צור פרויקט Firebase',
+    body: 'פתח את קונסולת Firebase וצור פרויקט (או בחר קיים).',
   },
   {
-    title: 'Register a Web app',
-    body: 'Project settings - Your apps - Web. Firebase then shows a config object with the six values below.',
+    title: 'רשום אפליקציית Web',
+    body: 'Project settings - Your apps - Web. Firebase יציג אובייקט הגדרות עם שישה הערכים שלמטה.',
   },
   {
     title: 'Enable sign-in',
-    body: 'Authentication - Sign-in method: enable Email/Password. Add your dev host (localhost) to the authorised domains.',
+    body: 'Authentication - Sign-in method: הפעל Email/Password. הוסף את כתובת הפיתוח (localhost) לדומיינים המאושרים.',
   },
   {
-    title: 'Create Cloud Firestore',
-    body: 'Build - Firestore Database - Create database. Then deploy the rules from firestore.rules in this project.',
+    title: 'צור Cloud Firestore',
+    body: 'Build - Firestore Database - Create database. לאחר מכן פרוס את הכללים מ-firestore.rules שבפרויקט הזה.',
   },
   {
-    title: 'Fill in .env.local',
-    body: 'Copy .env.example to .env.local in the project root, paste your values, set VITE_OWNER_EMAIL to the address this dashboard signs in as, and restart the dev server.',
+    title: 'מלא את .env.local',
+    body: 'העתק את .env.example ל-.env.local בשורש הפרויקט, הדבק את הערכים שלך, קבע את VITE_OWNER_EMAIL לכתובת שלוח הבקרה מתחבר איתה, והפעל מחדש את שרת הפיתוח.',
   },
 ];
 
@@ -46,10 +46,10 @@ export default function SetupRequired() {
           </span>
           <div>
             <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">
-              Connect LifeOS to Firebase
+              חבר את LifeOS ל-Firebase
             </h1>
             <p className="mt-0.5 text-sm text-muted">
-              The app is fully built - it just needs your own Firebase project to store data in.
+              האפליקציה בנויה במלואה - היא רק צריכה פרויקט Firebase משלך לשמור בו נתונים.
             </p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function SetupRequired() {
           </ol>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="https://console.firebase.google.com/" target="_blank" rel="noreferrer noopener">
-              <Button icon={<ExternalLink size={16} />}>Open Firebase console</Button>
+              <Button icon={<ExternalLink size={16} />}>פתח את קונסולת Firebase</Button>
             </a>
             <Button
               variant="secondary"
@@ -78,18 +78,18 @@ export default function SetupRequired() {
               onClick={() => {
                 void navigator.clipboard
                   .writeText(ENV_TEMPLATE)
-                  .then(() => toast.success('Copied', 'Paste it into .env.local'))
-                  .catch(() => toast.error('Could not copy', 'Copy the block manually.'));
+                  .then(() => toast.success('Copied', 'הדבק לתוך .env.local'))
+                  .catch(() => toast.error('לא הצלחנו להעתיק', 'העתק את הבלוק ידנית.'));
               }}
             >
-              Copy .env template
+              העתק תבנית .env
             </Button>
           </div>
         </Card>
 
         <Card>
           <p className="text-xs font-semibold tracking-wide text-muted uppercase">
-            Environment variables
+            משתני סביבה
           </p>
           <pre className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-2 p-4 text-[12.5px] leading-relaxed text-ink">
             {ENV_TEMPLATE}

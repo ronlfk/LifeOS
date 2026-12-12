@@ -25,7 +25,7 @@ export function Label({
     <label htmlFor={htmlFor} className="mb-1.5 flex items-baseline justify-between gap-2">
       <span className="text-xs font-semibold tracking-wide text-muted uppercase">
         {children}
-        {required ? <span className="ml-0.5 text-rose-bad">*</span> : null}
+        {required ? <span className="ms-0.5 text-rose-bad">*</span> : null}
       </span>
       {hint ? <span className="text-[11px] text-faint">{hint}</span> : null}
     </label>
@@ -77,12 +77,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
   function Select({ className, children, ...rest }, ref) {
     return (
-      <select ref={ref} className={cn(BASE, 'cursor-pointer appearance-none pr-9', className)} {...rest}
+      <select ref={ref} className={cn(BASE, 'cursor-pointer appearance-none pe-9', className)} {...rest}
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238f8fa8' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
           backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'right 0.75rem center',
+          backgroundPosition: 'left 0.75rem center',
         }}
       >
         {children}
@@ -122,7 +122,7 @@ export function Toggle({
         <span
           className={cn(
             'absolute top-0.5 size-5 rounded-full bg-white shadow transition-all duration-250',
-            checked ? 'left-[1.4rem]' : 'left-0.5',
+            checked ? 'start-[1.4rem]' : 'start-0.5',
           )}
         />
       </button>

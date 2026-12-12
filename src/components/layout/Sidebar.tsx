@@ -24,7 +24,7 @@ function NavRow({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }
         <>
           <span
             className={cn(
-              'absolute top-1/2 left-0 h-6 w-[3px] -translate-y-1/2 rounded-r-full transition-all duration-300',
+              'absolute top-1/2 start-0 h-6 w-[3px] -translate-y-1/2 rounded-e-full transition-all duration-300',
               isActive ? 'bg-[linear-gradient(180deg,#a186fb,#3b82f6)] opacity-100' : 'opacity-0',
             )}
           />
@@ -48,7 +48,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </span>
         <div className="leading-tight">
           <p className="font-display text-[15px] font-semibold tracking-tight text-ink">LifeOS</p>
-          <p className="text-[11px] text-faint">Personal operating system</p>
+          <p className="text-[11px] text-faint">מערכת הפעלה אישית</p>
         </div>
       </div>
 
@@ -70,18 +70,18 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="rounded-2xl border border-line bg-[linear-gradient(145deg,rgba(118,65,232,0.16),rgba(59,130,246,0.07))] p-4">
         <div className="flex items-center gap-2">
           <Flame size={16} className="text-amber-ok" />
-          <p className="text-xs font-semibold tracking-wide text-ink uppercase">Current streak</p>
+          <p className="text-xs font-semibold tracking-wide text-ink uppercase">רצף נוכחי</p>
         </div>
         <p className="mt-2 font-display text-2xl font-semibold tabular-nums text-ink">
           {summary.currentStreak}
-          <span className="ml-1 text-sm font-medium text-muted">
-            {summary.currentStreak === 1 ? 'day' : 'days'}
+          <span className="ms-1 text-sm font-medium text-muted">
+            {summary.currentStreak === 1 ? 'יום' : 'ימים'}
           </span>
         </p>
         <p className="mt-1 text-[11px] leading-relaxed text-muted">
           {summary.currentStreak > 0
-            ? 'Keep today above 50% to extend it.'
-            : 'Complete tasks or habits today to start one.'}
+            ? 'שמור על היום מעל 50% כדי להאריך אותו.'
+            : 'השלם משימות או הרגלים היום כדי להתחיל רצף.'}
         </p>
       </div>
     </div>
@@ -90,7 +90,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-66 border-r border-line bg-bg-elevated/80 backdrop-blur-xl lg:block">
+    <aside className="fixed inset-y-0 start-0 z-40 hidden w-66 border-e border-line bg-bg-elevated/80 backdrop-blur-xl lg:block">
       <SidebarContent />
     </aside>
   );
@@ -109,14 +109,14 @@ export function MobileSidebar({ open, onClose }: { open: boolean; onClose: () =>
       />
       <div
         className={cn(
-          'absolute inset-y-0 left-0 w-72 border-r border-line bg-bg-elevated transition-transform duration-300 ease-out',
-          open ? 'translate-x-0' : '-translate-x-full',
+          'absolute inset-y-0 start-0 w-72 border-e border-line bg-bg-elevated transition-transform duration-300 ease-out',
+          open ? 'translate-x-0' : 'translate-x-full',
         )}
       >
         <button
           onClick={onClose}
-          aria-label="Close navigation"
-          className="absolute top-4 right-4 rounded-lg p-1.5 text-muted transition hover:bg-surface-hover hover:text-ink"
+          aria-label="סגירת תפריט"
+          className="absolute top-4 end-4 rounded-lg p-1.5 text-muted transition hover:bg-surface-hover hover:text-ink"
         >
           <X size={18} />
         </button>

@@ -40,7 +40,7 @@ export function ChartTooltip({
           <div key={`${entry.dataKey}-${i}`} className="flex items-center gap-2 text-xs">
             <span className="size-2 rounded-full" style={{ background: entry.color }} />
             <span className="text-muted">{entry.name}</span>
-            <span className="ml-auto font-semibold tabular-nums text-ink">
+            <span className="ms-auto font-semibold tabular-nums text-ink">
               {formatter ? formatter(entry.value ?? 0, String(entry.dataKey)) : (entry.value ?? 0)}
             </span>
           </div>

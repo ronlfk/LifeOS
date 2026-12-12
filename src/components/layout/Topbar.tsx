@@ -34,7 +34,7 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
     <header className="glass sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line px-4 sm:px-6">
       <button
         onClick={onOpenNav}
-        aria-label="Open navigation"
+        aria-label="פתיחת תפריט"
         className="rounded-xl p-2 text-muted transition hover:bg-surface-hover hover:text-ink lg:hidden"
       >
         <Menu size={20} />
@@ -48,20 +48,20 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
       </div>
 
       <div className="hidden items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-1.5 md:flex">
-        <span className="text-[11px] font-semibold tracking-wide text-faint uppercase">Today</span>
+        <span className="text-[11px] font-semibold tracking-wide text-faint uppercase">היום</span>
         <span className="font-display text-sm font-semibold tabular-nums text-ink">
           {summary.dailyCompletion}%
         </span>
       </div>
 
       <Button size="sm" icon={<Plus size={16} />} onClick={() => navigate('/tasks?new=task')}>
-        <span className="hidden sm:inline">New task</span>
+        <span className="hidden sm:inline">משימה חדשה</span>
       </Button>
 
       <div className="relative" ref={menuRef}>
         <button
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Account menu"
+          aria-label="תפריט חשבון"
           aria-expanded={menuOpen}
           className="flex items-center gap-2 rounded-xl p-1 transition hover:bg-surface-hover"
         >
@@ -81,7 +81,7 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
 
         <div
           className={cn(
-            'card absolute right-0 mt-2 w-56 origin-top-right p-1.5 transition-all duration-200',
+            'card absolute end-0 mt-2 w-56 origin-top p-1.5 transition-all duration-200',
             menuOpen ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0',
           )}
         >
@@ -94,14 +94,14 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-surface-hover hover:text-ink"
           >
-            <User size={15} /> Profile
+            <User size={15} /> פרופיל
           </Link>
           <Link
             to="/settings?tab=preferences"
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-surface-hover hover:text-ink"
           >
-            <SettingsIcon size={15} /> Preferences
+            <SettingsIcon size={15} /> העדפות
           </Link>
           <button
             onClick={() => {
@@ -111,7 +111,7 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
             className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-surface-hover hover:text-ink"
           >
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-            {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+            {theme === 'dark' ? 'ערכת נושא בהירה' : 'ערכת נושא כהה'}
           </button>
           <button
             onClick={() => {
@@ -120,7 +120,7 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
             }}
             className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-bad transition hover:bg-rose-bad/10"
           >
-            <LogOut size={15} /> Log out
+            <LogOut size={15} /> התנתקות
           </button>
         </div>
       </div>

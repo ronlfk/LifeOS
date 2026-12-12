@@ -63,13 +63,13 @@ import {
 type View = 'today' | 'upcoming' | 'overdue' | 'completed' | 'all';
 
 const REPEATS: Array<{ value: RepeatRule; label: string }> = [
-  { value: 'none', label: 'Does not repeat' },
-  { value: 'daily', label: 'Every day' },
-  { value: 'weekly', label: 'Every week' },
-  { value: 'monthly', label: 'Every month' },
+  { value: 'none', label: 'לא חוזר' },
+  { value: 'daily', label: 'כל יום' },
+  { value: 'weekly', label: 'כל שבוע' },
+  { value: 'monthly', label: 'כל חודש' },
 ];
 
-const CATEGORY_SUGGESTIONS = ['Work', 'Business', 'Health', 'Learning', 'Family', 'Admin', 'Personal'];
+const CATEGORY_SUGGESTIONS = ['Work', 'עסקים', 'Health', 'למידה', 'Family', 'Admin', 'Personal'];
 
 export default function Tasks() {
   const { user } = useAuth();
@@ -185,8 +185,8 @@ export default function Tasks() {
   const save = async () => {
     if (!user) return;
     setFormError('');
-    if (form.title.trim().length < 2) return setFormError('Give the task a title.');
-    if (!form.dueDate) return setFormError('Pick a date.');
+    if (form.title.trim().length < 2) return setFormError('תן למשימה כותרת.');
+    if (!form.dueDate) return setFormError('בחר תאריך.');
     setSaving(true);
     try {
       const payload = {
@@ -201,14 +201,14 @@ export default function Tasks() {
       };
       if (editing) {
         await updateTask(user.uid, editing.id, payload);
-        toast.success('Task updated');
+        toast.success('המשימה עודכנה');
       } else {
         await createTask(user.uid, { ...payload, completed: false, completedAt: null });
-        toast.success('Task added', friendlyDate(payload.dueDate));
+        toast.success('המשימה נוספה', friendlyDate(payload.dueDate));
       }
       setFormOpen(false);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Could not save the task.');
+      setFormError(err instanceof Error ? err.message : 'לא הצלחנו לשמור את המשימה.');
     } finally {
       setSaving(false);
     }
@@ -222,11 +222,11 @@ export default function Tasks() {
       } else {
         await completeTask(user.uid, task, nextOccurrence(task.dueDate, task.repeat));
         if (task.repeat !== 'none') {
-          toast.success('Done', `Next one scheduled for ${friendlyDate(nextOccurrence(task.dueDate, task.repeat) ?? '')}.`);
+          toast.success('בוצעו', `הבאה תוזמנה ל${friendlyDate(nextOccurrence(task.dueDate, task.repeat) ?? '')}.`);
         }
       }
     } catch {
-      toast.error('Could not update the task');
+      toast.error('לא הצלחנו לעדכן את המשימה');
     }
   };
 
@@ -235,10 +235,10 @@ export default function Tasks() {
     setWorking(true);
     try {
       await deleteTask(user.uid, deleteTarget.id);
-      toast.success('Task deleted');
+      toast.success('המשימה נמחקה');
       setDeleteTarget(null);
     } catch {
-      toast.error('Could not delete the task');
+      toast.error('לא הצלחנו למחוק את המשימה');
     } finally {
       setWorking(false);
     }
@@ -257,7 +257,7 @@ export default function Tasks() {
       >
         <button
           onClick={() => void toggle(task)}
-          aria-label={task.completed ? 'Mark as not done' : 'Mark as done'}
+          aria-label={task.completed ? 'סמן כלא בוצע' : 'סמן כבוצע'}
           className={cn(
             'mt-0.5 shrink-0 cursor-pointer transition-transform active:scale-90',
             task.completed ? 'text-mint-400' : 'text-faint hover:text-brand-300',
@@ -309,13 +309,13 @@ export default function Tasks() {
           <Badge color={meta.color} tint={meta.tint} dot>
             {meta.label}
           </Badge>
-          <Button size="icon" variant="ghost" aria-label="Edit task" onClick={() => openEdit(task)}>
+          <Button size="icon" variant="ghost" aria-label="ערוך משימה" onClick={() => openEdit(task)}>
             <Pencil size={15} />
           </Button>
           <Button
             size="icon"
             variant="ghost"
-            aria-label="Delete task"
+            aria-label="מחק משימה"
             className="text-rose-bad hover:bg-rose-bad/10"
             onClick={() => setDeleteTarget(task)}
           >
@@ -329,29 +329,29 @@ export default function Tasks() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Daily tasks & planner"
-        subtitle="Plan the day, repeat what works, connect the work to your goals."
+        title="משימות יומיות ויומן"
+        subtitle="תכנן את היום, חזור על מה שעובד, חבר את העבודה ליעדים שלך."
         action={
           <Button icon={<Plus size={16} />} onClick={() => openCreate(today)}>
-            New task
+            משימה חדשה
           </Button>
         }
       />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr]">
         <Card className="flex items-center gap-6">
-          <RadialProgress value={summary.dailyCompletion} size={124} sublabel="Today" />
+          <RadialProgress value={summary.dailyCompletion} size={124} sublabel="היום" />
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wide text-muted uppercase">Daily completion</p>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">השלמה יומית</p>
             <p className="mt-2 font-display text-2xl font-semibold text-ink">
               {summary.completedToday}
               <span className="text-base font-medium text-muted">/{summary.todayTasks.length}</span>
             </p>
-            <p className="mt-1 text-xs text-faint">tasks done today</p>
+            <p className="mt-1 text-xs text-faint">משימות הושלמו היום</p>
             <div className="mt-4">
               <p className="mb-1.5 flex items-center gap-1.5 text-xs text-muted">
                 <Flame size={13} className="text-amber-ok" />
-                Productivity score {summary.todayMetrics.productivityScore}/100
+                ציון פרודוקטיביות {summary.todayMetrics.productivityScore}/100
               </p>
               <ProgressBar value={summary.todayMetrics.productivityScore} />
             </div>
@@ -360,8 +360,8 @@ export default function Tasks() {
 
         <Card>
           <CardHeader
-            title="Completion trend"
-            subtitle="Task completion rate, last 14 days"
+            title="מגמת השלמה"
+            subtitle="שיעור השלמת משימות, 14 הימים האחרונים"
             icon={<ListTodo size={16} />}
           />
           <AreaTrend
@@ -375,22 +375,22 @@ export default function Tasks() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Open tasks" value={summary.pendingTasksCount} icon={<ListTodo size={17} />} accent="#3b82f6" />
+        <StatCard label="משימות פתוחות" value={summary.pendingTasksCount} icon={<ListTodo size={17} />} accent="#3b82f6" />
         <StatCard
-          label="Overdue"
+          label="באיחור"
           value={summary.overdueCount}
           icon={<Clock size={17} />}
           accent="#f43f5e"
-          deltaLabel={summary.overdueCount > 0 ? 'Reschedule or close them' : 'All clear'}
+          deltaLabel={summary.overdueCount > 0 ? 'תזמן מחדש או סגור אותן' : 'הכל נקי'}
         />
         <StatCard
-          label="Completed all time"
+          label="הושלמו מאז ומתמיד"
           value={tasks.filter((t) => t.completed).length}
           icon={<CheckCircle2 size={17} />}
           accent="#10b981"
         />
         <StatCard
-          label="Repeating"
+          label="חוזרות"
           value={tasks.filter((t) => t.repeat !== 'none' && !t.completed).length}
           icon={<Repeat size={17} />}
           accent="#8b5cf6"
@@ -405,14 +405,14 @@ export default function Tasks() {
               onChange={setView}
               size="sm"
               options={[
-                { value: 'today', label: 'Today' },
-                { value: 'upcoming', label: 'Upcoming' },
-                { value: 'overdue', label: 'Overdue' },
-                { value: 'completed', label: 'Done' },
-                { value: 'all', label: 'All' },
+                { value: 'today', label: 'היום' },
+                { value: 'upcoming', label: 'קרובות' },
+                { value: 'overdue', label: 'באיחור' },
+                { value: 'completed', label: 'בוצעו' },
+                { value: 'all', label: 'הכל' },
               ]}
             />
-            <span className="ml-auto text-xs text-faint">{visible.length} shown</span>
+            <span className="ms-auto text-xs text-faint">{visible.length} מוצגות</span>
           </div>
 
           {visible.length === 0 ? (
@@ -421,18 +421,18 @@ export default function Tasks() {
               icon={<ListTodo size={20} />}
               title={
                 view === 'today'
-                  ? 'Nothing scheduled for today'
+                  ? 'לא מתוכנן כלום להיום'
                   : view === 'overdue'
-                    ? 'Nothing overdue - nice'
+                    ? 'אין איחורים - יפה'
                     : view === 'completed'
-                      ? 'No completed tasks yet'
-                      : 'No tasks here'
+                      ? 'עדיין אין משימות שהושלמו'
+                      : 'אין כאן משימות'
               }
-              message={view === 'today' ? 'Plan a few things and your daily score starts moving.' : undefined}
+              message={view === 'today' ? 'תכנן כמה דברים והציון היומי שלך יתחיל לזוז.' : undefined}
               action={
                 view === 'today' || view === 'all' ? (
                   <Button size="sm" icon={<Plus size={15} />} onClick={() => openCreate(today)}>
-                    Add a task
+                    הוסף משימה
                   </Button>
                 ) : null
               }
@@ -452,10 +452,10 @@ export default function Tasks() {
               {format(cursor, 'MMMM yyyy')}
             </h3>
             <div className="flex gap-1">
-              <Button size="icon" variant="ghost" aria-label="Previous month" onClick={() => setCursor(subMonths(cursor, 1))}>
+              <Button size="icon" variant="ghost" aria-label="חודש קודם" onClick={() => setCursor(subMonths(cursor, 1))}>
                 <ChevronLeft size={16} />
               </Button>
-              <Button size="icon" variant="ghost" aria-label="Next month" onClick={() => setCursor(addMonths(cursor, 1))}>
+              <Button size="icon" variant="ghost" aria-label="חודש הבא" onClick={() => setCursor(addMonths(cursor, 1))}>
                 <ChevronRight size={16} />
               </Button>
             </div>
@@ -498,7 +498,7 @@ export default function Tasks() {
           </div>
 
           <p className="mt-4 text-center text-[11px] text-faint">
-            Tap any day to see or plan its tasks
+            הקש על יום כדי לראות או לתכנן את המשימות שלו
           </p>
         </Card>
       </div>
@@ -508,7 +508,7 @@ export default function Tasks() {
         open={Boolean(selectedDay)}
         onClose={() => setSelectedDay(null)}
         title={selectedDay ? format(new Date(selectedDay), 'EEEE, d MMMM yyyy') : ''}
-        description={`${selectedTasks.filter((t) => t.completed).length}/${selectedTasks.length} complete`}
+        description={`${selectedTasks.filter((t) => t.completed).length}/${selectedTasks.length} הושלמו`}
         footer={
           <Button
             icon={<Plus size={15} />}
@@ -518,12 +518,12 @@ export default function Tasks() {
               openCreate(date);
             }}
           >
-            Add task to this day
+            הוסף משימה ליום הזה
           </Button>
         }
       >
         {selectedTasks.length === 0 ? (
-          <EmptyState compact icon={<CalendarDays size={20} />} title="Nothing planned for this day" />
+          <EmptyState compact icon={<CalendarDays size={20} />} title="לא מתוכנן כלום ליום הזה" />
         ) : (
           <ul className="flex flex-col gap-2">
             {selectedTasks.map((task) => (
@@ -537,38 +537,38 @@ export default function Tasks() {
       <Modal
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        title={editing ? 'Edit task' : 'New task'}
+        title={editing ? 'ערוך משימה' : 'משימה חדשה'}
         footer={
           <>
             <Button variant="secondary" onClick={() => setFormOpen(false)}>
               Cancel
             </Button>
             <Button onClick={() => void save()} loading={saving}>
-              {editing ? 'Save changes' : 'Add task'}
+              {editing ? 'שמור שינויים' : 'הוסף משימה'}
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
-          <Field label="Title" required htmlFor="task-title">
+          <Field label="כותרת" required htmlFor="task-title">
             <Input
               id="task-title"
-              placeholder="Write the proposal"
+              placeholder="לכתוב את ההצעה"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
             />
           </Field>
-          <Field label="Description" htmlFor="task-desc">
+          <Field label="תיאור" htmlFor="task-desc">
             <Textarea
               id="task-desc"
               rows={2}
-              placeholder="Any detail you want to remember."
+              placeholder="כל פרט שתרצה לזכור."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Date" required htmlFor="task-date">
+            <Field label="תאריך" required htmlFor="task-date">
               <Input
                 id="task-date"
                 type="date"
@@ -576,7 +576,7 @@ export default function Tasks() {
                 onChange={(e) => setForm({ ...form, dueDate: e.target.value })}
               />
             </Field>
-            <Field label="Time" hint="optional" htmlFor="task-time">
+            <Field label="Time" hint="לא חובה" htmlFor="task-time">
               <Input
                 id="task-time"
                 type="time"
@@ -586,7 +586,7 @@ export default function Tasks() {
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Priority" htmlFor="task-prio">
+            <Field label="עדיפות" htmlFor="task-prio">
               <Select
                 id="task-prio"
                 value={form.priority}
@@ -614,11 +614,11 @@ export default function Tasks() {
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Category" hint="optional" htmlFor="task-cat">
+            <Field label="קטגוריה" hint="לא חובה" htmlFor="task-cat">
               <Input
                 id="task-cat"
                 list="task-categories"
-                placeholder="Work, Health, Admin..."
+                placeholder="עבודה, בריאות, אדמיניסטרציה..."
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
               />
@@ -630,13 +630,13 @@ export default function Tasks() {
                   ))}
               </datalist>
             </Field>
-            <Field label="Linked goal" hint="optional" htmlFor="task-goal">
+            <Field label="יעד מקושר" hint="לא חובה" htmlFor="task-goal">
               <Select
                 id="task-goal"
                 value={form.goalId}
                 onChange={(e) => setForm({ ...form, goalId: e.target.value })}
               >
-                <option value="">No goal</option>
+                <option value="">ללא יעד</option>
                 {goals
                   .filter((g) => g.status === 'active')
                   .map((g) => (
@@ -659,8 +659,8 @@ export default function Tasks() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}
-        title="Delete this task?"
-        message={`"${deleteTarget?.title ?? ''}" will be permanently removed.`}
+        title="למחוק את המשימה הזו?"
+        message={`"${deleteTarget?.title ?? ''}" תימחק לצמיתות.`}
         loading={working}
       />
     </div>

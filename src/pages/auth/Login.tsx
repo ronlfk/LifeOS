@@ -20,11 +20,11 @@ function strengthOf(password: string) {
 }
 
 const STRENGTH = [
-  { label: 'Too short', color: '#f43f5e' },
-  { label: 'Weak', color: '#f43f5e' },
-  { label: 'Fair', color: '#f59e0b' },
-  { label: 'Good', color: '#38bdf8' },
-  { label: 'Strong', color: '#10b981' },
+  { label: 'קצרה מדי', color: '#f43f5e' },
+  { label: 'חלשה', color: '#f43f5e' },
+  { label: 'סבירה', color: '#f59e0b' },
+  { label: 'טובה', color: '#38bdf8' },
+  { label: 'חזקה', color: '#10b981' },
 ];
 
 export default function Login() {
@@ -50,20 +50,20 @@ export default function Login() {
     setError('');
 
     if (mode === 'setup') {
-      if (password.length < 8) return setError('Choose at least 8 characters.');
-      if (password !== confirm) return setError('The two passwords do not match.');
+      if (password.length < 8) return setError('בחר לפחות 8 תווים.');
+      if (password !== confirm) return setError('שתי הסיסמאות לא תואמות.');
       setBusy(true);
       try {
         await createPassword(password);
         navigate('/', { replace: true });
       } catch (err) {
         if (err instanceof FirebaseError && err.code === 'auth/email-already-in-use') {
-          setError('A password is already set for this dashboard. Just enter it.');
+          setError('כבר נקבעה סיסמה ללוח הבקרה הזה. פשוט הזן אותה.');
           setMode('enter');
           setPassword('');
           setConfirm('');
         } else {
-          setError(err instanceof FirebaseError ? authErrorMessage(err.code) : 'Could not set the password.');
+          setError(err instanceof FirebaseError ? authErrorMessage(err.code) : 'לא הצלחנו לקבוע את הסיסמה.');
         }
       } finally {
         setBusy(false);
@@ -71,23 +71,23 @@ export default function Login() {
       return;
     }
 
-    if (!password) return setError('Enter your password.');
+    if (!password) return setError('הזן את הסיסמה.');
     setBusy(true);
     try {
       await enter(password);
       navigate('/', { replace: true });
     } catch (err) {
       if (err instanceof FirebaseError && err.code === 'auth/user-not-found') {
-        setError('No password has been set yet. Choose one to get started.');
+        setError('עדיין לא נקבעה סיסמה. בחר אחת כדי להתחיל.');
         setMode('setup');
       } else if (
         err instanceof FirebaseError &&
         (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential')
       ) {
-        setError('Wrong password.');
+        setError('סיסמה שגויה.');
         setPassword('');
       } else {
-        setError(err instanceof FirebaseError ? authErrorMessage(err.code) : 'Could not sign in.');
+        setError(err instanceof FirebaseError ? authErrorMessage(err.code) : 'לא הצלחנו להתחבר.');
       }
     } finally {
       setBusy(false);
@@ -101,7 +101,7 @@ export default function Login() {
       await sendReset();
       setMode('sent');
     } catch (err) {
-      setError(err instanceof FirebaseError ? authErrorMessage(err.code) : 'Could not send the email.');
+      setError(err instanceof FirebaseError ? authErrorMessage(err.code) : 'לא הצלחנו לשלוח את האימייל.');
     } finally {
       setBusy(false);
     }
@@ -117,20 +117,20 @@ export default function Login() {
           <h1 className="mt-5 font-display text-[26px] leading-tight font-semibold tracking-tight text-ink">
             {mode === 'setup' ? (
               <>
-                Set your <span className="gradient-text">password</span>
+                קבע את ה <span className="gradient-text">סיסמה</span>
               </>
             ) : (
               <>
-                Welcome back to <span className="gradient-text">LifeOS</span>
+                ברוך שובך ל- <span className="gradient-text">LifeOS</span>
               </>
             )}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {mode === 'setup'
-              ? 'This password is the only key to your dashboard. Make it a good one.'
+              ? 'הסיסמה הזו היא המפתח היחיד ללוח הבקרה. שתהיה טובה.'
               : mode === 'sent'
-                ? 'A reset link is on its way.'
-                : 'Enter your password to open your dashboard.'}
+                ? 'קישור לאיפוס בדרך אליך.'
+                : 'הזן את הסיסמה כדי לפתוח את לוח הבקרה.'}
           </p>
         </div>
 
@@ -140,9 +140,9 @@ export default function Login() {
               <MailCheck size={24} />
             </span>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              We sent a reset link to{' '}
-              <span className="font-semibold text-ink">{maskEmail(ownerEmail)}</span>. Open it to choose a
-              new password, then come back here.
+              שלחנו קישור לאיפוס אל{' '}
+              <span className="font-semibold text-ink">{maskEmail(ownerEmail)}</span>. פתח אותו כדי לבחור
+              סיסמה חדשה, ואז חזור לכאן.
             </p>
             <Button
               variant="secondary"
@@ -154,30 +154,30 @@ export default function Login() {
                 setError('');
               }}
             >
-              Back to the password screen
+              חזרה למסך הסיסמה
             </Button>
           </div>
         ) : (
           <form onSubmit={submit} className="card flex flex-col gap-4 p-6" noValidate>
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-faint">
+              <span className="pointer-events-none absolute top-1/2 start-3.5 -translate-y-1/2 text-faint">
                 <Lock size={16} />
               </span>
               <Input
                 ref={fieldRef}
                 type={show ? 'text' : 'password'}
                 autoComplete={mode === 'setup' ? 'new-password' : 'current-password'}
-                placeholder={mode === 'setup' ? 'Choose a password' : 'Your password'}
-                aria-label="Password"
+                placeholder={mode === 'setup' ? 'בחר סיסמה' : 'הסיסמה שלך'}
+                aria-label="סיסמה"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-12 pr-11 pl-10 text-[15px]"
+                className="h-12 pe-11 ps-10 text-[15px]"
               />
               <button
                 type="button"
                 onClick={() => setShow((v) => !v)}
-                aria-label={show ? 'Hide password' : 'Show password'}
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-2 text-faint transition hover:text-ink"
+                aria-label={show ? 'הסתר סיסמה' : 'הצג סיסמה'}
+                className="absolute top-1/2 end-2 -translate-y-1/2 rounded-lg p-2 text-faint transition hover:text-ink"
               >
                 {show ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -206,8 +206,8 @@ export default function Login() {
                 <Input
                   type={show ? 'text' : 'password'}
                   autoComplete="new-password"
-                  placeholder="Repeat the password"
-                  aria-label="Repeat password"
+                  placeholder="חזור על הסיסמה"
+                  aria-label="חזרה על הסיסמה"
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   className="h-12 text-[15px]"
@@ -228,7 +228,7 @@ export default function Login() {
               loading={busy}
               icon={mode === 'setup' ? <KeyRound size={17} /> : <ArrowRight size={17} />}
             >
-              {mode === 'setup' ? 'Set password and enter' : 'Enter'}
+              {mode === 'setup' ? 'קבע סיסמה והיכנס' : 'כניסה'}
             </Button>
 
             <div className={cn('flex items-center justify-center gap-2.5 pt-1 text-xs')}>
@@ -239,7 +239,7 @@ export default function Login() {
                     onClick={() => void reset()}
                     className="font-medium text-muted transition hover:text-brand-300"
                   >
-                    Forgot your password?
+                    שכחת את הסיסמה?
                   </button>
                   <span className="text-faint">·</span>
                   <button
@@ -252,7 +252,7 @@ export default function Login() {
                     }}
                     className="font-medium text-muted transition hover:text-brand-300"
                   >
-                    First time here?
+                    פעם ראשונה כאן?
                   </button>
                 </>
               ) : (
@@ -265,7 +265,7 @@ export default function Login() {
                   }}
                   className="font-medium text-muted transition hover:text-brand-300"
                 >
-                  I already have a password
+                  כבר יש לי סיסמה
                 </button>
               )}
             </div>
@@ -274,7 +274,7 @@ export default function Login() {
 
         <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-[11px] leading-relaxed text-faint">
           <ShieldCheck size={13} />
-          Checked by Firebase Authentication, never in the browser.
+          נבדק על ידי Firebase Authentication, אף פעם לא בדפדפן.
         </p>
       </div>
     </div>

@@ -113,29 +113,29 @@ export default function Analytics() {
     fmt: (v: number) => string;
     lowerIsBetter?: boolean;
   }> = [
-    { label: 'Income', now: current.income, before: previous.income, fmt: money },
-    { label: 'Expenses', now: current.expenses, before: previous.expenses, fmt: money, lowerIsBetter: true },
-    { label: 'Net', now: current.net, before: previous.net, fmt: money },
+    { label: 'הכנסות', now: current.income, before: previous.income, fmt: money },
+    { label: 'הוצאות', now: current.expenses, before: previous.expenses, fmt: money, lowerIsBetter: true },
+    { label: 'נטו', now: current.net, before: previous.net, fmt: money },
     {
-      label: 'Tasks completed',
+      label: 'משימות שהושלמו',
       now: current.tasksCompleted,
       before: previous.tasksCompleted,
       fmt: (v: number) => formatNumber(v),
     },
     {
-      label: 'Completion rate',
+      label: 'שיעור השלמה',
       now: current.completionRate,
       before: previous.completionRate,
       fmt: (v: number) => `${v}%`,
     },
     {
-      label: 'Habit check-ins',
+      label: 'סימוני הרגלים',
       now: current.checkins,
       before: previous.checkins,
       fmt: (v: number) => formatNumber(v),
     },
     {
-      label: 'Goals achieved',
+      label: 'יעדים שהושגו',
       now: current.goalsDone,
       before: previous.goalsDone,
       fmt: (v: number) => formatNumber(v),
@@ -156,17 +156,17 @@ export default function Analytics() {
       expenses: d.expenses,
     }));
     downloadFile(`lifeos-performance-${todayKey()}.csv`, toCsv(rows), 'text/csv');
-    toast.success('Export ready', '30 days of performance data.');
+    toast.success('הייצוא מוכן', '30 יום של נתוני ביצועים.');
   };
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Statistics & performance"
-        subtitle="One honest score, built from what you actually did."
+        title="סטטיסטיקה וביצועים"
+        subtitle="ציון אחד כן, בנוי ממה שבאמת עשית."
         action={
           <Button variant="secondary" icon={<Download size={16} />} onClick={exportAll}>
-            Export data
+            ייצוא נתונים
           </Button>
         }
       />
@@ -175,27 +175,27 @@ export default function Analytics() {
         <Card>
           <EmptyState
             icon={<BarChart3 size={22} />}
-            title="Nothing to analyse yet"
-            message="As soon as you add goals, tasks, habits or transactions, this page starts measuring your real performance."
+            title="אין עדיין מה לנתח"
+            message="ברגע שתוסיף יעדים, משימות, הרגלים או תנועות, הדף הזה יתחיל למדוד את הביצועים האמיתיים שלך."
           />
         </Card>
       ) : null}
 
       <div className="grid gap-4 xl:grid-cols-[auto_1fr]">
         <Card className="flex items-center gap-6">
-          <RadialProgress value={performanceScore} size={150} stroke={12} sublabel="Performance" />
+          <RadialProgress value={performanceScore} size={150} stroke={12} sublabel="ביצועים" />
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wide text-muted uppercase">Personal score</p>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">ציון אישי</p>
             <p className="mt-2 max-w-xs text-xs leading-relaxed text-muted">
-              35% task execution, 25% habit consistency, 25% goal progress and 15% streak - measured over
-              the last 30 days.
+              35% ביצוע משימות, 25% עקביות בהרגלים, 25% התקדמות ביעדים ו-15% רצף - נמדד על פני
+              30 הימים האחרונים.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Badge color="#8b5cf6" tint="rgba(139,92,246,0.16)">
-                {summary.currentStreak} day streak
+                רצף של {summary.currentStreak} ימים
               </Badge>
               <Badge color="#10b981" tint="rgba(16,185,129,0.14)">
-                {achievements.length} achievements
+                {achievements.length} הישגים
               </Badge>
             </div>
           </div>
@@ -203,29 +203,29 @@ export default function Analytics() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <StatCard
-            label="Tasks completed"
+            label="משימות שהושלמו"
             value={formatNumber(signals.tasksCompleted)}
             icon={<CheckCircle2 size={17} />}
             accent="#3b82f6"
-            deltaLabel={`out of ${formatNumber(signals.tasksCreated)} planned`}
+            deltaLabel={`מתוך ${formatNumber(signals.tasksCreated)} שתוכננו`}
             footer={<ProgressBar value={pct(signals.tasksCompleted, Math.max(signals.tasksCreated, 1))} />}
           />
           <StatCard
-            label="Goals achieved"
+            label="יעדים שהושגו"
             value={formatNumber(signals.goalsCompleted)}
             icon={<Target size={17} />}
             accent="#10b981"
-            deltaLabel={`${summary.activeGoals} still active`}
+            deltaLabel={`${summary.activeGoals} עדיין פעילים`}
           />
           <StatCard
-            label="Habit check-ins"
+            label="סימוני הרגלים"
             value={formatNumber(signals.habitCheckins)}
             icon={<CalendarCheck size={17} />}
             accent="#f59e0b"
-            deltaLabel={`best streak ${signals.longestHabitStreak} days`}
+            deltaLabel={`הרצף הטוב ביותר ${signals.longestHabitStreak} ימים`}
           />
           <StatCard
-            label="Development progress"
+            label="התקדמות אישית"
             value={`${summary.developmentProgress}%`}
             icon={<Sparkles size={17} />}
             accent="#ec4899"
@@ -238,17 +238,17 @@ export default function Analytics() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-[15px] font-semibold tracking-tight text-ink">
-              Productivity trend
+              מגמת פרודוקטיביות
             </h3>
-            <p className="mt-0.5 text-xs text-muted">Daily score and task completion rate</p>
+            <p className="mt-0.5 text-xs text-muted">ציון יומי ושיעור השלמת משימות</p>
           </div>
           <Segmented
             value={window}
             onChange={setWindow}
             size="sm"
             options={[
-              { value: '14', label: '14 days' },
-              { value: '30', label: '30 days' },
+              { value: '14', label: '14 ימים' },
+              { value: '30', label: '30 ימים' },
             ]}
           />
         </div>
@@ -257,47 +257,47 @@ export default function Analytics() {
           xKey="label"
           height={280}
           series={[
-            { key: 'productivityScore', name: 'Score', color: '#8b5cf6' },
-            { key: 'completionRate', name: 'Completion %', color: '#3b82f6' },
+            { key: 'productivityScore', name: 'ציון', color: '#8b5cf6' },
+            { key: 'completionRate', name: 'אחוז השלמה', color: '#3b82f6' },
           ]}
         />
       </Card>
 
       <div className="grid gap-4 xl:grid-cols-2">
         <Card>
-          <CardHeader title="Weekly performance" subtitle="Score per week, last 8 weeks" icon={<Gauge size={16} />} />
+          <CardHeader title="ביצועים שבועיים" subtitle="ציון בשבוע, 8 השבועות האחרונים" icon={<Gauge size={16} />} />
           <BarSeries
             data={weeks8}
             xKey="label"
-            series={[{ key: 'score', name: 'Weekly score', color: '#8b5cf6' }]}
+            series={[{ key: 'score', name: 'ציון שבועי', color: '#8b5cf6' }]}
             formatter={(v) => `${v}/100`}
           />
         </Card>
 
         <Card>
           <CardHeader
-            title="Monthly output"
-            subtitle="Tasks completed and goals achieved"
+            title="תפוקה חודשית"
+            subtitle="משימות שהושלמו ויעדים שהושגו"
             icon={<Activity size={16} />}
           />
           <BarSeries
             data={months12}
             xKey="label"
             series={[
-              { key: 'tasksCompleted', name: 'Tasks', color: '#3b82f6' },
-              { key: 'goalsCompleted', name: 'Goals', color: '#10b981' },
+              { key: 'tasksCompleted', name: 'משימות', color: '#3b82f6' },
+              { key: 'goalsCompleted', name: 'יעדים', color: '#10b981' },
             ]}
           />
         </Card>
 
         <Card>
-          <CardHeader title="Income growth" subtitle="Monthly income and net" icon={<Wallet size={16} />} />
+          <CardHeader title="צמיחת הכנסות" subtitle="הכנסה חודשית ונטו" icon={<Wallet size={16} />} />
           <LineSeries
             data={months12}
             xKey="label"
             series={[
-              { key: 'income', name: 'Income', color: '#10b981' },
-              { key: 'net', name: 'Net', color: '#38bdf8' },
+              { key: 'income', name: 'הכנסות', color: '#10b981' },
+              { key: 'net', name: 'נטו', color: '#38bdf8' },
             ]}
             formatter={(v) => money(v)}
           />
@@ -305,14 +305,14 @@ export default function Analytics() {
 
         <Card>
           <CardHeader
-            title="Habit consistency"
-            subtitle="Check-ins per day over the window"
+            title="עקביות הרגלים"
+            subtitle="סימונים ביום לאורך התקופה"
             icon={<CalendarCheck size={16} />}
           />
           <AreaTrend
             data={series}
             xKey="label"
-            series={[{ key: 'habitsCompleted', name: 'Check-ins', color: '#f59e0b' }]}
+            series={[{ key: 'habitsCompleted', name: 'סימונים', color: '#f59e0b' }]}
           />
         </Card>
       </div>
@@ -321,17 +321,17 @@ export default function Analytics() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-[15px] font-semibold tracking-tight text-ink">
-              Month comparison
+              השוואת חודשים
             </h3>
             <p className="mt-0.5 text-xs text-muted">
-              {current.label} against an earlier month
+              {current.label} מול חודש קודם
             </p>
           </div>
           <Select
             value={String(compareOffset)}
             onChange={(e) => setCompareOffset(Number(e.target.value))}
             className="w-auto min-w-44"
-            aria-label="Month to compare with"
+            aria-label="חודש להשוואה"
           >
             {[1, 2, 3, 4, 5, 6, 9, 12].map((n) => (
               <option key={n} value={n}>
@@ -344,16 +344,16 @@ export default function Analytics() {
         <div className="-mx-5 overflow-x-auto px-5">
           <table className="w-full min-w-[560px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-line text-left">
-                <th className="pb-2.5 text-[10px] font-bold tracking-wider text-faint uppercase">Metric</th>
+              <tr className="border-b border-line text-start">
+                <th className="pb-2.5 text-[10px] font-bold tracking-wider text-faint uppercase">מדד</th>
                 <th className="pb-2.5 text-[10px] font-bold tracking-wider text-faint uppercase">
                   {current.label}
                 </th>
                 <th className="pb-2.5 text-[10px] font-bold tracking-wider text-faint uppercase">
                   {previous.label}
                 </th>
-                <th className="pb-2.5 text-right text-[10px] font-bold tracking-wider text-faint uppercase">
-                  Change
+                <th className="pb-2.5 text-end text-[10px] font-bold tracking-wider text-faint uppercase">
+                  שינוי
                 </th>
               </tr>
             </thead>
@@ -369,7 +369,7 @@ export default function Analytics() {
                     <td className="py-3 tabular-nums text-muted">{row.fmt(row.before)}</td>
                     <td
                       className={cn(
-                        'py-3 text-right font-semibold tabular-nums',
+                        'py-3 text-end font-semibold tabular-nums',
                         flat ? 'text-faint' : up ? 'text-mint-400' : 'text-rose-bad',
                       )}
                     >
@@ -385,8 +385,8 @@ export default function Analytics() {
 
       <Card>
         <CardHeader
-          title="Income growth rate"
-          subtitle="Month over month change in income"
+          title="שיעור צמיחת ההכנסות"
+          subtitle="שינוי בהכנסה מחודש לחודש"
           icon={<TrendingUp size={16} />}
         />
         <BarSeries
@@ -396,7 +396,7 @@ export default function Analytics() {
             return { label: m.label, change };
           })}
           xKey="label"
-          series={[{ key: 'change', name: 'Change %', color: '#8b5cf6' }]}
+          series={[{ key: 'change', name: 'שינוי %', color: '#8b5cf6' }]}
           formatter={(v) => `${v}%`}
         />
       </Card>

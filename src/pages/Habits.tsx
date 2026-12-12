@@ -156,17 +156,17 @@ export default function Habits() {
     try {
       await setHabitLog(user.uid, habitId, date, !currentlyDone);
     } catch {
-      toast.error('Could not save the check-in');
+      toast.error('לא הצלחנו לשמור את הסימון');
     }
   };
 
   const save = async () => {
     if (!user) return;
     setFormError('');
-    if (form.name.trim().length < 2) return setFormError('Give the habit a name.');
+    if (form.name.trim().length < 2) return setFormError('תן להרגל שם.');
     const target = Number(form.targetPerWeek);
     if (!Number.isFinite(target) || target < 1 || target > 7)
-      return setFormError('Weekly target must be between 1 and 7.');
+      return setFormError('היעד השבועי חייב להיות בין 1 ל-7.');
     setSaving(true);
     try {
       const payload = {
@@ -178,14 +178,14 @@ export default function Habits() {
       };
       if (editing) {
         await updateHabit(user.uid, editing.id, payload);
-        toast.success('Habit updated');
+        toast.success('ההרגל עודכן');
       } else {
         await createHabit(user.uid, { ...payload, archived: false });
-        toast.success('Habit created', 'Check in today to start the streak.');
+        toast.success('ההרגל נוצר', 'סמן היום כדי להתחיל את הרצף.');
       }
       setFormOpen(false);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Could not save the habit.');
+      setFormError(err instanceof Error ? err.message : 'לא הצלחנו לשמור את ההרגל.');
     } finally {
       setSaving(false);
     }
@@ -196,10 +196,10 @@ export default function Habits() {
     setWorking(true);
     try {
       await deleteHabit(user.uid, deleteTarget.id);
-      toast.success('Habit deleted', 'Its check-ins were removed too.');
+      toast.success('ההרגל נמחק', 'גם הסימונים שלו נמחקו.');
       setDeleteTarget(null);
     } catch {
-      toast.error('Could not delete the habit');
+      toast.error('לא הצלחנו למחוק את ההרגל');
     } finally {
       setWorking(false);
     }
@@ -208,7 +208,7 @@ export default function Habits() {
   const saveMilestone = async () => {
     if (!user) return;
     if (msForm.title.trim().length < 2) {
-      toast.error('Give the milestone a title');
+      toast.error('תן לאבן הדרך כותרת');
       return;
     }
     setWorking(true);
@@ -220,11 +220,11 @@ export default function Habits() {
         date: msForm.date,
         reached: false,
       });
-      toast.success('Milestone added');
+      toast.success('אבן הדרך נוספה');
       setMsOpen(false);
       setMsForm({ title: '', description: '', area: 'personal', date: today });
     } catch {
-      toast.error('Could not add the milestone');
+      toast.error('לא הצלחנו להוסיף את אבן הדרך');
     } finally {
       setWorking(false);
     }
@@ -233,27 +233,27 @@ export default function Habits() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Habits & personal development"
-        subtitle="Daily check-ins, honest streaks and the milestones you are building towards."
+        title="הרגלים והתפתחות אישית"
+        subtitle="סימונים יומיים, רצפים כנים ואבני הדרך שאתה בונה לקראתן."
         action={
           <Button icon={<Plus size={16} />} onClick={openCreate}>
-            New habit
+            הרגל חדש
           </Button>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Active habits" value={activeHabits.length} icon={<Repeat size={17} />} accent="#8b5cf6" />
+        <StatCard label="הרגלים פעילים" value={activeHabits.length} icon={<Repeat size={17} />} accent="#8b5cf6" />
         <StatCard
-          label="Checked in today"
+          label="סומן היום"
           value={`${doneToday.size}/${activeHabits.length}`}
           icon={<CheckCircle2 size={17} />}
           accent="#10b981"
           footer={<ProgressBar value={pct(doneToday.size, activeHabits.length)} color="#10b981" />}
         />
-        <StatCard label="Longest streak" value={`${bestStreak} days`} icon={<Flame size={17} />} accent="#f59e0b" />
+        <StatCard label="הרצף הארוך ביותר" value={`${bestStreak} ימים`} icon={<Flame size={17} />} accent="#f59e0b" />
         <StatCard
-          label="30-day consistency"
+          label="עקביות ב-30 יום"
           value={`${consistency30}%`}
           icon={<TrendingUp size={17} />}
           accent="#3b82f6"
@@ -264,16 +264,16 @@ export default function Habits() {
       {habits.length > 0 ? (
         <Card>
           <CardHeader
-            title="Weekly check-ins"
-            subtitle="Total check-ins per week against your weekly targets"
+            title="סימונים שבועיים"
+            subtitle="סך הסימונים בשבוע מול היעדים השבועיים שלך"
             icon={<CalendarCheck size={16} />}
           />
           <BarSeries
             data={weeklyCheckins}
             xKey="label"
             series={[
-              { key: 'target', name: 'Weekly target', color: '#2a2a3d' },
-              { key: 'checkins', name: 'Check-ins', color: '#8b5cf6' },
+              { key: 'target', name: 'יעד שבועי', color: '#2a2a3d' },
+              { key: 'checkins', name: 'סימונים', color: '#8b5cf6' },
             ]}
           />
         </Card>
@@ -284,27 +284,27 @@ export default function Habits() {
           value={showArchived}
           onChange={setShowArchived}
           options={[
-            { value: 'active', label: 'Active' },
-            { value: 'archived', label: 'Archived' },
+            { value: 'active', label: 'פעילים' },
+            { value: 'archived', label: 'בארכיון' },
           ]}
         />
-        <span className="ml-auto text-xs text-faint">{visible.length} shown</span>
+        <span className="ms-auto text-xs text-faint">{visible.length} מוצגים</span>
       </div>
 
       {visible.length === 0 ? (
         <Card>
           <EmptyState
             icon={<Repeat size={22} />}
-            title={habits.length === 0 ? 'No habits yet' : 'Nothing here'}
+            title={habits.length === 0 ? 'אין עדיין הרגלים' : 'אין כאן כלום'}
             message={
               habits.length === 0
-                ? 'Reading, training, deep work, saving - pick the repeatable things that compound.'
-                : 'Archived habits will show up here.'
+                ? 'קריאה, אימון, עבודה עמוקה, חיסכון - בחר את הדברים החוזרים שמצטברים.'
+                : 'הרגלים בארכיון יופיעו כאן.'
             }
             action={
               habits.length === 0 ? (
                 <Button icon={<Plus size={16} />} onClick={openCreate}>
-                  Create your first habit
+                  צור את ההרגל הראשון שלך
                 </Button>
               ) : null
             }
@@ -343,16 +343,16 @@ export default function Habits() {
                       icon={done ? <CheckCircle2 size={15} /> : <Circle size={15} />}
                       onClick={() => void toggleDay(habit.id, today, done)}
                     >
-                      {done ? 'Done' : 'Check in'}
+                      {done ? 'בוצעו' : 'סמן'}
                     </Button>
                   ) : null}
                 </div>
 
                 <div className="mt-4 grid grid-cols-3 gap-3">
                   {[
-                    { label: 'Current', value: `${streak.current}d`, icon: Flame, color: '#f59e0b' },
-                    { label: 'Longest', value: `${streak.longest}d`, icon: Medal, color: '#8b5cf6' },
-                    { label: 'Last 30', value: `${streak.last30}/30`, icon: CalendarCheck, color: '#3b82f6' },
+                    { label: 'נוכחי', value: `${streak.current}d`, icon: Flame, color: '#f59e0b' },
+                    { label: 'הארוך ביותר', value: `${streak.longest}d`, icon: Medal, color: '#8b5cf6' },
+                    { label: '30 האחרונים', value: `${streak.last30}/30`, icon: CalendarCheck, color: '#3b82f6' },
                   ].map((cell) => (
                     <div key={cell.label} className="rounded-xl border border-line bg-surface-2/60 p-3">
                       <span className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-faint uppercase">
@@ -367,7 +367,7 @@ export default function Habits() {
                 <div className="mt-4">
                   <div className="mb-2 flex items-baseline justify-between">
                     <p className="text-[11px] font-semibold tracking-wide text-faint uppercase">
-                      This week
+                      השבוע
                     </p>
                     <span className="text-xs tabular-nums text-muted">
                       {thisWeek}/{habit.targetPerWeek}
@@ -378,7 +378,7 @@ export default function Habits() {
 
                 <div className="mt-4">
                   <p className="mb-2 text-[11px] font-semibold tracking-wide text-faint uppercase">
-                    Last 14 days
+                    14 הימים האחרונים
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {last14.map((date) => {
@@ -420,8 +420,8 @@ export default function Habits() {
                   <Button
                     size="icon"
                     variant="ghost"
-                    aria-label="Delete habit"
-                    className="ml-auto text-rose-bad hover:bg-rose-bad/10"
+                    aria-label="מחק הרגל"
+                    className="ms-auto text-rose-bad hover:bg-rose-bad/10"
                     onClick={() => setDeleteTarget(habit)}
                   >
                     <Trash2 size={15} />
@@ -436,12 +436,12 @@ export default function Habits() {
       {/* ---------- milestones ---------- */}
       <Card>
         <CardHeader
-          title="Development milestones"
-          subtitle="The markers that show you actually grew"
+          title="אבני דרך בהתפתחות"
+          subtitle="הסימנים שמראים שבאמת צמחת"
           icon={<Mountain size={16} />}
           action={
             <Button size="sm" variant="secondary" icon={<Plus size={15} />} onClick={() => setMsOpen(true)}>
-              Add milestone
+              הוסף אבן דרך
             </Button>
           }
         />
@@ -449,8 +449,8 @@ export default function Habits() {
           <EmptyState
             compact
             icon={<Flag size={20} />}
-            title="No milestones yet"
-            message="Finished a course, hit a first client, ran 10k - record it and mark it reached."
+            title="אין עדיין אבני דרך"
+            message="סיימת קורס, הגעת ללקוח ראשון, רצת 10 ק״מ - תעד את זה וסמן כהושג."
           />
         ) : (
           <ul className="flex flex-col gap-2">
@@ -463,7 +463,7 @@ export default function Habits() {
                 >
                   <button
                     onClick={() => void updateMilestone(user!.uid, ms.id, { reached: !ms.reached })}
-                    aria-label={ms.reached ? 'Mark as not reached' : 'Mark as reached'}
+                    aria-label={ms.reached ? 'סמן כלא הושגה' : 'סמן כהושגה'}
                     className={cn(
                       'mt-0.5 shrink-0 cursor-pointer transition-transform active:scale-90',
                       ms.reached ? 'text-mint-400' : 'text-faint hover:text-brand-300',
@@ -484,7 +484,7 @@ export default function Habits() {
                   <Button
                     size="icon"
                     variant="ghost"
-                    aria-label="Delete milestone"
+                    aria-label="מחק אבן דרך"
                     className="text-rose-bad hover:bg-rose-bad/10"
                     onClick={() => setMsDeleteTarget(ms)}
                   >
@@ -501,7 +501,7 @@ export default function Habits() {
       <Modal
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        title={editing ? 'Edit habit' : 'New habit'}
+        title={editing ? 'ערוך הרגל' : 'הרגל חדש'}
         size="sm"
         footer={
           <>
@@ -509,30 +509,30 @@ export default function Habits() {
               Cancel
             </Button>
             <Button onClick={() => void save()} loading={saving}>
-              {editing ? 'Save changes' : 'Create habit'}
+              {editing ? 'שמור שינויים' : 'צור הרגל'}
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
-          <Field label="Name" required htmlFor="habit-name">
+          <Field label="שם" required htmlFor="habit-name">
             <Input
               id="habit-name"
-              placeholder="Read 20 pages"
+              placeholder="לקרוא 20 עמודים"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
           </Field>
-          <Field label="Description" htmlFor="habit-desc">
+          <Field label="תיאור" htmlFor="habit-desc">
             <Textarea
               id="habit-desc"
               rows={2}
-              placeholder="Why this habit matters to you."
+              placeholder="למה ההרגל הזה חשוב לך."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
           </Field>
-          <Field label="Days per week" hint="1 - 7" htmlFor="habit-target">
+          <Field label="ימים בשבוע" hint="1 - 7" htmlFor="habit-target">
             <Input
               id="habit-target"
               type="number"
@@ -542,13 +542,13 @@ export default function Habits() {
               onChange={(e) => setForm({ ...form, targetPerWeek: e.target.value })}
             />
           </Field>
-          <Field label="Colour">
+          <Field label="צבע">
             <div className="flex flex-wrap gap-2">
               {COLORS.map((c) => (
                 <button
                   key={c}
                   type="button"
-                  aria-label={`Colour ${c}`}
+                  aria-label={`צבע ${c}`}
                   onClick={() => setForm({ ...form, color: c })}
                   className={cn(
                     'size-8 cursor-pointer rounded-xl transition-all duration-200',
@@ -571,7 +571,7 @@ export default function Habits() {
       <Modal
         open={msOpen}
         onClose={() => setMsOpen(false)}
-        title="Add milestone"
+        title="הוסף אבן דרך"
         size="sm"
         footer={
           <>
@@ -579,21 +579,21 @@ export default function Habits() {
               Cancel
             </Button>
             <Button onClick={() => void saveMilestone()} loading={working}>
-              Add milestone
+              הוסף אבן דרך
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
-          <Field label="Title" required htmlFor="ms-title">
+          <Field label="כותרת" required htmlFor="ms-title">
             <Input
               id="ms-title"
-              placeholder="Shipped my first paid product"
+              placeholder="השקתי את המוצר בתשלום הראשון שלי"
               value={msForm.title}
               onChange={(e) => setMsForm({ ...msForm, title: e.target.value })}
             />
           </Field>
-          <Field label="Description" htmlFor="ms-desc">
+          <Field label="תיאור" htmlFor="ms-desc">
             <Textarea
               id="ms-desc"
               rows={2}
@@ -602,7 +602,7 @@ export default function Habits() {
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Area" htmlFor="ms-area">
+            <Field label="תחום" htmlFor="ms-area">
               <Select
                 id="ms-area"
                 value={msForm.area}
@@ -615,7 +615,7 @@ export default function Habits() {
                 ))}
               </Select>
             </Field>
-            <Field label="Date" htmlFor="ms-date">
+            <Field label="תאריך" htmlFor="ms-date">
               <Input
                 id="ms-date"
                 type="date"
@@ -631,8 +631,8 @@ export default function Habits() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}
-        title="Delete this habit?"
-        message={`"${deleteTarget?.name ?? ''}" and every check-in logged for it will be permanently removed.`}
+        title="למחוק את ההרגל הזה?"
+        message={`"${deleteTarget?.name ?? ''}" וכל סימון שנרשם עבורו יימחקו לצמיתות.`}
         loading={working}
       />
 
@@ -642,13 +642,13 @@ export default function Habits() {
         onConfirm={() => {
           if (user && msDeleteTarget) {
             void deleteMilestone(user.uid, msDeleteTarget.id).then(() => {
-              toast.success('Milestone deleted');
+              toast.success('אבן הדרך נמחקה');
               setMsDeleteTarget(null);
             });
           }
         }}
-        title="Delete this milestone?"
-        message={`"${msDeleteTarget?.title ?? ''}" will be permanently removed.`}
+        title="למחוק את אבן הדרך הזו?"
+        message={`"${msDeleteTarget?.title ?? ''}" תימחק לצמיתות.`}
       />
     </div>
   );

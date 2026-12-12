@@ -10,13 +10,13 @@ export default function NotFound() {
           <Compass size={26} />
         </span>
         <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink">
-          Page not found
+          הדף לא נמצא
         </h1>
         <p className="mt-2 max-w-sm text-sm text-muted">
-          That route does not exist in LifeOS. Everything lives behind the sidebar.
+          הכתובת הזו לא קיימת ב-LifeOS. כל מה שיש נמצא בתפריט הצד.
         </p>
         <Link to="/" className="mt-6">
-          <Button>Back to dashboard</Button>
+          <Button>חזרה ללוח הבקרה</Button>
         </Link>
       </div>
     </div>

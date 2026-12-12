@@ -7,7 +7,7 @@ export function Spinner({ className, size = 20 }: { className?: string; size?: n
   return <Loader2 size={size} className={cn('animate-spin text-brand-400', className)} />;
 }
 
-export function FullScreenLoader({ label = 'Loading your workspace' }: { label?: string }) {
+export function FullScreenLoader({ label = 'טוען את סביבת העבודה' }: { label?: string }) {
   return (
     <div className="aurora grid min-h-screen place-items-center bg-bg">
       <div className="relative z-10 flex flex-col items-center gap-4">
@@ -68,7 +68,7 @@ export function ErrorBanner({ message }: { message: string }) {
         <TriangleAlert size={18} />
       </span>
       <div>
-        <p className="text-sm font-semibold text-ink">Something needs your attention</p>
+        <p className="text-sm font-semibold text-ink">משהו דורש את תשומת לבך</p>
         <p className="mt-0.5 text-xs leading-relaxed text-muted">{message}</p>
       </div>
     </Card>

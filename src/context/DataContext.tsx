@@ -129,10 +129,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const uid = user.uid;
     const bump = () => setReady((n) => n + 1);
     const fail = (label: string) => (e: Error) => {
-      console.error(`${label} listener failed`, e);
+      console.error(`האזנה ל${label} נכשלה`, e);
       setError(
         e.message.includes('permission')
-          ? 'Firestore denied access. Check that the security rules from firestore.rules are deployed.'
+          ? 'Firestore דחה את הגישה. ודא שכללי האבטחה מ-firestore.rules פרוסים.'
           : e.message,
       );
       bump();
@@ -142,11 +142,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
       watchGoals(uid, (rows) => { setGoals(rows); bump(); }, fail('goals')),
       watchTasks(uid, (rows) => { setTasks(rows); bump(); }, fail('tasks')),
       watchHabits(uid, (rows) => { setHabits(rows); bump(); }, fail('habits')),
-      watchHabitLogs(uid, (rows) => { setHabitLogs(rows); bump(); }, fail('habit logs')),
+      watchHabitLogs(uid, (rows) => { setHabitLogs(rows); bump(); }, fail('סימוני הרגלים')),
       watchTransactions(uid, (rows) => { setTransactions(rows); bump(); }, fail('transactions')),
       watchAchievements(uid, (rows) => { setAchievements(rows); bump(); }, fail('achievements')),
       watchMilestones(uid, (rows) => { setMilestones(rows); bump(); }, fail('milestones')),
-      watchDailyStats(uid, (rows) => { setDailyStats(rows); bump(); }, fail('daily stats')),
+      watchDailyStats(uid, (rows) => { setDailyStats(rows); bump(); }, fail('סטטיסטיקה יומית')),
     ];
     return () => unsubs.forEach((u) => u());
   }, [user]);
@@ -297,7 +297,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         productivityScore: m.productivityScore,
         income: m.income,
         expenses: m.expenses,
-      }).catch((e) => console.error('Could not store the daily snapshot', e));
+      }).catch((e) => console.error('לא הצלחנו לשמור את תמונת המצב היומית', e));
     }, 1200);
     return () => window.clearTimeout(timer);
   }, [user, ready, summary.todayMetrics]);
@@ -313,7 +313,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       void unlockAchievements(
         user.uid,
         fresh.map((key) => ({ key })),
-      ).catch((e) => console.error('Could not store achievements', e));
+      ).catch((e) => console.error('לא הצלחנו לשמור את ההישגים', e));
     }, 800);
     return () => window.clearTimeout(timer);
   }, [user, ready, signals, achievements]);

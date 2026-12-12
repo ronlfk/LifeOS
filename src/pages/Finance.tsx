@@ -53,8 +53,8 @@ import {
 
 type Range = 'daily' | 'weekly' | 'monthly' | 'yearly';
 
-const INCOME_SUGGESTIONS = ['Salary', 'Freelance', 'Business', 'Apps', 'Dividends', 'Rent', 'Other'];
-const EXPENSE_SUGGESTIONS = ['Rent', 'Food', 'Transport', 'Subscriptions', 'Marketing', 'Taxes', 'Other'];
+const INCOME_SUGGESTIONS = ['Salary', 'Freelance', 'עסקים', 'Apps', 'Dividends', 'Rent', 'אחר'];
+const EXPENSE_SUGGESTIONS = ['Rent', 'Food', 'Transport', 'Subscriptions', 'Marketing', 'Taxes', 'אחר'];
 
 export default function Finance() {
   const { user, profile } = useAuth();
@@ -196,9 +196,9 @@ export default function Finance() {
     if (!user) return;
     setFormError('');
     const amount = Number(form.amount);
-    if (!Number.isFinite(amount) || amount <= 0) return setFormError('Enter an amount greater than zero.');
-    if (!form.source.trim()) return setFormError(form.type === 'income' ? 'Name the income source.' : 'Pick an expense category.');
-    if (!form.date) return setFormError('Pick a date.');
+    if (!Number.isFinite(amount) || amount <= 0) return setFormError('הזן סכום גדול מאפס.');
+    if (!form.source.trim()) return setFormError(form.type === 'income' ? 'תן שם למקור ההכנסה.' : 'בחר קטגוריית הוצאה.');
+    if (!form.date) return setFormError('בחר תאריך.');
 
     setSaving(true);
     try {
@@ -213,17 +213,17 @@ export default function Finance() {
       };
       if (editing) {
         await updateTransaction(user.uid, editing.id, payload);
-        toast.success('Transaction updated');
+        toast.success('התנועה עודכנה');
       } else {
         await createTransaction(user.uid, payload);
         toast.success(
-          form.type === 'income' ? 'Income recorded' : 'Expense recorded',
-          `${formatMoney(amount, form.currency)} on ${format(new Date(form.date), 'd MMM yyyy')}`,
+          form.type === 'income' ? 'ההכנסה נרשמה' : 'ההוצאה נרשמה',
+          `${formatMoney(amount, form.currency)} בתאריך ${format(new Date(form.date), 'd MMM yyyy')}`,
         );
       }
       setFormOpen(false);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Could not save the transaction.');
+      setFormError(err instanceof Error ? err.message : 'לא הצלחנו לשמור את התנועה.');
     } finally {
       setSaving(false);
     }
@@ -234,10 +234,10 @@ export default function Finance() {
     setWorking(true);
     try {
       await deleteTransaction(user.uid, deleteTarget.id);
-      toast.success('Transaction deleted');
+      toast.success('התנועה נמחקה');
       setDeleteTarget(null);
     } catch {
-      toast.error('Could not delete the transaction');
+      toast.error('לא הצלחנו למחוק את התנועה');
     } finally {
       setWorking(false);
     }
@@ -245,7 +245,7 @@ export default function Finance() {
 
   const exportCsv = () => {
     if (transactions.length === 0) {
-      toast.info('Nothing to export yet');
+      toast.info('אין עדיין מה לייצא');
       return;
     }
     downloadFile(
@@ -263,28 +263,28 @@ export default function Finance() {
       ),
       'text/csv',
     );
-    toast.success('Export ready', 'Check your downloads folder.');
+    toast.success('הייצוא מוכן', 'בדוק את תיקיית ההורדות שלך.');
   };
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Financial dashboard"
-        subtitle="Every stream you earn from, every month, measured honestly."
+        title="לוח כספים"
+        subtitle="כל ערוץ שאתה מרוויח ממנו, כל חודש, נמדד בכנות."
         action={
           <div className="flex gap-2">
             <Button variant="secondary" icon={<Download size={16} />} onClick={exportCsv}>
-              Export
+              ייצוא
             </Button>
             <Button
               variant="secondary"
               icon={<ArrowDownCircle size={16} />}
               onClick={() => openCreate('expense')}
             >
-              Expense
+              הוצאה
             </Button>
             <Button icon={<Plus size={16} />} onClick={() => openCreate('income')}>
-              Income
+              הכנסות
             </Button>
           </div>
         }
@@ -294,68 +294,68 @@ export default function Finance() {
         <Card className="flex items-start gap-3 border-amber-ok/35 bg-amber-ok/5">
           <TriangleAlert size={18} className="mt-0.5 shrink-0 text-amber-ok" />
           <p className="text-xs leading-relaxed text-muted">
-            Your transactions use more than one currency. Totals add the raw amounts together and are shown
-            in {CURRENCIES[currency].label} - no exchange rates are applied.
+            התנועות שלך משתמשות ביותר ממטבע אחד. הסכומים הכוללים מחברים את הסכומים הגולמיים ומוצגים
+            ב{CURRENCIES[currency].label} - לא מיושמים שערי המרה.
           </p>
         </Card>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Income this month"
+          label="הכנסות החודש"
           value={money(summary.monthIncome)}
           icon={<ArrowUpCircle size={17} />}
           accent="#10b981"
           delta={summary.incomeGrowth}
-          deltaLabel="vs last month"
+          deltaLabel="לעומת החודש שעבר"
         />
         <StatCard
-          label="Expenses this month"
+          label="הוצאות החודש"
           value={money(summary.monthExpenses)}
           icon={<ArrowDownCircle size={17} />}
           accent="#f43f5e"
         />
         <StatCard
-          label="Net profit"
+          label="רווח נקי"
           value={money(summary.monthNet)}
           icon={<Wallet size={17} />}
           accent={summary.monthNet >= 0 ? '#3b82f6' : '#f43f5e'}
           deltaLabel={
             summary.monthIncome > 0
               ? `${Math.round((summary.monthNet / summary.monthIncome) * 100)}% margin`
-              : 'No income yet this month'
+              : 'אין עדיין הכנסות החודש'
           }
         />
         <StatCard
-          label="Income this year"
+          label="הכנסות השנה"
           value={money(summary.yearIncome)}
           icon={<Coins size={17} />}
           accent="#8b5cf6"
-          deltaLabel={`${money(summary.avgMonthlyIncome)} average month`}
+          deltaLabel={`${money(summary.avgMonthlyIncome)} בממוצע לחודש`}
         />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
-          label="Best income source"
+          label="מקור ההכנסה הטוב ביותר"
           value={summary.bestSource?.name ?? '-'}
           icon={<TrendingUp size={17} />}
           accent="#10b981"
           deltaLabel={
             summary.bestSource
-              ? `${money(summary.bestSource.value)} - ${summary.bestSource.share}% of all income`
-              : 'Log income to see this'
+              ? `${money(summary.bestSource.value)} - ${summary.bestSource.share}% מכלל ההכנסות`
+              : 'רשום הכנסה כדי לראות את זה'
           }
         />
         <StatCard
-          label="Income streams"
+          label="ערוצי הכנסה"
           value={incomeSources.length}
           icon={<PieChart size={17} />}
           accent="#38bdf8"
-          deltaLabel={`${transactions.length} transactions recorded`}
+          deltaLabel={`${transactions.length} תנועות נרשמו`}
         />
         <StatCard
-          label="Lifetime income"
+          label="הכנסות מצטברות"
           value={money(transactions.filter((t) => t.type === 'income').reduce((a, t) => a + t.amount, 0))}
           icon={<Banknote size={17} />}
           accent="#a186fb"
@@ -366,16 +366,16 @@ export default function Finance() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-[15px] font-semibold tracking-tight text-ink">
-              Income performance
+              ביצועי הכנסה
             </h3>
             <p className="mt-0.5 text-xs text-muted">
               {range === 'daily'
-                ? 'Last 30 days'
+                ? '30 הימים האחרונים'
                 : range === 'weekly'
-                  ? 'Last 12 weeks'
+                  ? '12 השבועות האחרונים'
                   : range === 'monthly'
-                    ? 'Last 12 months'
-                    : 'All recorded years'}
+                    ? '12 החודשים האחרונים'
+                    : 'כל השנים שנרשמו'}
             </p>
           </div>
           <Segmented
@@ -383,21 +383,21 @@ export default function Finance() {
             onChange={setRange}
             size="sm"
             options={[
-              { value: 'daily', label: 'Daily' },
-              { value: 'weekly', label: 'Weekly' },
-              { value: 'monthly', label: 'Monthly' },
-              { value: 'yearly', label: 'Yearly' },
+              { value: 'daily', label: 'יומי' },
+              { value: 'weekly', label: 'שבועי' },
+              { value: 'monthly', label: 'חודשי' },
+              { value: 'yearly', label: 'שנתי' },
             ]}
           />
         </div>
         {transactions.length === 0 ? (
           <EmptyState
             icon={<Wallet size={22} />}
-            title="No transactions yet"
-            message="Log what you earn and what you spend - every chart on this page is built from those entries."
+            title="אין עדיין תנועות"
+            message="רשום מה אתה מרוויח ומה אתה מוציא - כל גרף בדף הזה בנוי מהרשומות האלה."
             action={
               <Button icon={<Plus size={16} />} onClick={() => openCreate('income')}>
-                Record your first income
+                רשום את ההכנסה הראשונה שלך
               </Button>
             }
           />
@@ -406,7 +406,7 @@ export default function Finance() {
             data={rangeData}
             xKey="label"
             height={280}
-            series={[{ key: 'income', name: 'Income', color: '#10b981' }]}
+            series={[{ key: 'income', name: 'הכנסות', color: '#10b981' }]}
             formatter={(v) => money(v)}
           />
         )}
@@ -415,27 +415,27 @@ export default function Finance() {
       {transactions.length > 0 ? (
         <div className="grid gap-4 xl:grid-cols-2">
           <Card>
-            <CardHeader title="Income vs expenses" subtitle="Same range as above" icon={<Wallet size={16} />} />
+            <CardHeader title="הכנסות מול הוצאות" subtitle="אותו טווח כמו למעלה" icon={<Wallet size={16} />} />
             <BarSeries
               data={rangeData}
               xKey="label"
               series={[
-                { key: 'income', name: 'Income', color: '#10b981' },
-                { key: 'expenses', name: 'Expenses', color: '#f43f5e' },
+                { key: 'income', name: 'הכנסות', color: '#10b981' },
+                { key: 'expenses', name: 'הוצאות', color: '#f43f5e' },
               ]}
               formatter={(v) => money(v)}
             />
           </Card>
 
           <Card>
-            <CardHeader title="Income by source" subtitle="Share of all recorded income" icon={<PieChart size={16} />} />
+            <CardHeader title="הכנסות לפי מקור" subtitle="חלק מכלל ההכנסות שנרשמו" icon={<PieChart size={16} />} />
             <div className="grid gap-4 sm:grid-cols-[1fr_1fr] sm:items-center">
               <DonutChart
                 data={incomeSources.slice(0, 8)}
                 height={220}
                 formatter={(v) => money(v)}
                 centerValue={money(incomeSources.reduce((a, s) => a + s.value, 0))}
-                centerLabel="total income"
+                centerLabel="סך ההכנסות"
               />
               <ul className="flex flex-col gap-2">
                 {incomeSources.slice(0, 6).map((s) => (
@@ -450,25 +450,25 @@ export default function Finance() {
 
           <Card>
             <CardHeader
-              title="Historical financial growth"
-              subtitle="Cumulative income and net across the last 12 months"
+              title="צמיחה כספית היסטורית"
+              subtitle="הכנסה מצטברת ונטו ב-12 החודשים האחרונים"
               icon={<TrendingUp size={16} />}
             />
             <LineSeries
               data={growthSeries}
               xKey="label"
               series={[
-                { key: 'totalIncome', name: 'Cumulative income', color: '#8b5cf6' },
-                { key: 'netWorthDelta', name: 'Cumulative net', color: '#10b981' },
+                { key: 'totalIncome', name: 'הכנסה מצטברת', color: '#8b5cf6' },
+                { key: 'netWorthDelta', name: 'נטו מצטבר', color: '#10b981' },
               ]}
               formatter={(v) => money(v)}
             />
           </Card>
 
           <Card>
-            <CardHeader title="Where money goes" subtitle="Expenses by category" icon={<ArrowDownCircle size={16} />} />
+            <CardHeader title="לאן הכסף הולך" subtitle="הוצאות לפי קטגוריה" icon={<ArrowDownCircle size={16} />} />
             {expenseCategories.length === 0 ? (
-              <EmptyState compact icon={<ArrowDownCircle size={20} />} title="No expenses recorded" />
+              <EmptyState compact icon={<ArrowDownCircle size={20} />} title="לא נרשמו הוצאות" />
             ) : (
               <BarSeries
                 data={expenseCategories.slice(0, 8).map((c) => ({ label: c.name, amount: c.value }))}
@@ -483,7 +483,7 @@ export default function Finance() {
 
       {financialGoals.length > 0 ? (
         <Card>
-          <CardHeader title="Financial goals" subtitle="Progress on the money targets you set" icon={<Target size={16} />} />
+          <CardHeader title="יעדים כספיים" subtitle="התקדמות ביעדים הכספיים שהגדרת" icon={<Target size={16} />} />
           <div className="grid gap-3 sm:grid-cols-2">
             {financialGoals.map((goal) => (
               <div key={goal.id} className="rounded-xl border border-line bg-surface-2/60 p-4">
@@ -493,7 +493,7 @@ export default function Finance() {
                     color={goal.status === 'completed' ? '#10b981' : CATEGORY_META.financial.color}
                     tint={goal.status === 'completed' ? 'rgba(16,185,129,0.14)' : CATEGORY_META.financial.tint}
                   >
-                    {goal.status === 'completed' ? 'Done' : 'Active'}
+                    {goal.status === 'completed' ? 'בוצעו' : 'פעילים'}
                   </Badge>
                 </div>
                 <p className="mt-2 text-xs text-muted">
@@ -510,25 +510,25 @@ export default function Finance() {
 
       <Card>
         <div className="mb-4 flex flex-wrap items-center gap-3">
-          <h3 className="font-display text-[15px] font-semibold tracking-tight text-ink">Transactions</h3>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <h3 className="font-display text-[15px] font-semibold tracking-tight text-ink">תנועות</h3>
+          <div className="ms-auto flex flex-wrap items-center gap-2">
             <Segmented
               value={typeFilter}
               onChange={setTypeFilter}
               size="sm"
               options={[
-                { value: 'all', label: 'All' },
-                { value: 'income', label: 'Income' },
-                { value: 'expense', label: 'Expenses' },
+                { value: 'all', label: 'הכל' },
+                { value: 'income', label: 'הכנסות' },
+                { value: 'expense', label: 'הוצאות' },
               ]}
             />
             <Select
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
               className="w-auto min-w-40"
-              aria-label="Filter by source"
+              aria-label="סינון לפי מקור"
             >
-              <option value="all">All sources</option>
+              <option value="all">כל המקורות</option>
               {allSources.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -542,14 +542,14 @@ export default function Finance() {
           <EmptyState
             compact
             icon={<Wallet size={20} />}
-            title={transactions.length === 0 ? 'No transactions yet' : 'Nothing matches this filter'}
+            title={transactions.length === 0 ? 'אין עדיין תנועות' : 'שום דבר לא תואם לסינון הזה'}
           />
         ) : (
           <div className="-mx-5 overflow-x-auto px-5">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
-                <tr className="border-b border-line text-left">
-                  {['Date', 'Source', 'Description', 'Amount', ''].map((h) => (
+                <tr className="border-b border-line text-start">
+                  {['תאריך', 'Source', 'תיאור', 'סכום', ''].map((h) => (
                     <th
                       key={h}
                       className="pb-2.5 text-[10px] font-bold tracking-wider text-faint uppercase"
@@ -565,7 +565,7 @@ export default function Finance() {
                     <td className="py-3 whitespace-nowrap text-muted tabular-nums">
                       {format(new Date(tx.date), 'd MMM yyyy')}
                     </td>
-                    <td className="py-3 pr-3">
+                    <td className="py-3 pe-3">
                       <span className="inline-flex items-center gap-2">
                         <span
                           className={cn(
@@ -580,26 +580,26 @@ export default function Finance() {
                         <span className="font-medium text-ink">{tx.source}</span>
                       </span>
                     </td>
-                    <td className="max-w-[20rem] py-3 pr-3 text-muted">
+                    <td className="max-w-[20rem] py-3 pe-3 text-muted">
                       <span className="line-clamp-1">{tx.description || '-'}</span>
                     </td>
                     <td
                       className={cn(
-                        'py-3 pr-3 font-semibold whitespace-nowrap tabular-nums',
+                        'py-3 pe-3 font-semibold whitespace-nowrap tabular-nums',
                         tx.type === 'income' ? 'text-mint-400' : 'text-rose-bad',
                       )}
                     >
                       {tx.type === 'income' ? '+' : '-'}
                       {formatMoney(tx.amount, tx.currency ?? currency)}
                     </td>
-                    <td className="py-3 text-right whitespace-nowrap">
-                      <Button size="icon" variant="ghost" aria-label="Edit transaction" onClick={() => openEdit(tx)}>
+                    <td className="py-3 text-end whitespace-nowrap">
+                      <Button size="icon" variant="ghost" aria-label="ערוך תנועה" onClick={() => openEdit(tx)}>
                         <Pencil size={14} />
                       </Button>
                       <Button
                         size="icon"
                         variant="ghost"
-                        aria-label="Delete transaction"
+                        aria-label="מחק תנועה"
                         className="text-rose-bad hover:bg-rose-bad/10"
                         onClick={() => setDeleteTarget(tx)}
                       >
@@ -617,31 +617,31 @@ export default function Finance() {
       <Modal
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        title={editing ? 'Edit transaction' : form.type === 'income' ? 'Record income' : 'Record expense'}
+        title={editing ? 'ערוך תנועה' : form.type === 'income' ? 'רשום הכנסה' : 'רשום הוצאה'}
         footer={
           <>
             <Button variant="secondary" onClick={() => setFormOpen(false)}>
               Cancel
             </Button>
             <Button onClick={() => void save()} loading={saving}>
-              {editing ? 'Save changes' : 'Save transaction'}
+              {editing ? 'שמור שינויים' : 'שמור תנועה'}
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
-          <Field label="Type">
+          <Field label="סוג">
             <Segmented
               value={form.type}
               onChange={(type) => setForm({ ...form, type, source: '' })}
               options={[
-                { value: 'income', label: 'Income' },
-                { value: 'expense', label: 'Expense' },
+                { value: 'income', label: 'הכנסות' },
+                { value: 'expense', label: 'הוצאה' },
               ]}
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-[1.4fr_1fr]">
-            <Field label="Amount" required htmlFor="tx-amount">
+            <Field label="סכום" required htmlFor="tx-amount">
               <Input
                 id="tx-amount"
                 type="number"
@@ -652,7 +652,7 @@ export default function Finance() {
                 onChange={(e) => setForm({ ...form, amount: e.target.value })}
               />
             </Field>
-            <Field label="Currency" htmlFor="tx-currency">
+            <Field label="מטבע" htmlFor="tx-currency">
               <Select
                 id="tx-currency"
                 value={form.currency}
@@ -668,7 +668,7 @@ export default function Finance() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
-              label={form.type === 'income' ? 'Income source' : 'Expense category'}
+              label={form.type === 'income' ? 'מקור הכנסה' : 'קטגוריית הוצאה'}
               required
               htmlFor="tx-source"
             >
@@ -692,7 +692,7 @@ export default function Finance() {
                   ))}
               </datalist>
             </Field>
-            <Field label="Date" required htmlFor="tx-date">
+            <Field label="תאריך" required htmlFor="tx-date">
               <Input
                 id="tx-date"
                 type="date"
@@ -701,15 +701,15 @@ export default function Finance() {
               />
             </Field>
           </div>
-          <Field label="Description" htmlFor="tx-desc">
+          <Field label="תיאור" htmlFor="tx-desc">
             <Input
               id="tx-desc"
-              placeholder="Client project, March retainer..."
+              placeholder="פרויקט לקוח, ריטיינר מרץ..."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
           </Field>
-          <Field label="Notes" hint="optional" htmlFor="tx-notes">
+          <Field label="הערות" hint="לא חובה" htmlFor="tx-notes">
             <Textarea
               id="tx-notes"
               rows={2}
@@ -729,8 +729,8 @@ export default function Finance() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}
-        title="Delete this transaction?"
-        message={`${deleteTarget ? formatMoney(deleteTarget.amount, deleteTarget.currency ?? currency) : ''} from ${deleteTarget?.source ?? ''} will be permanently removed.`}
+        title="למחוק את התנועה הזו?"
+        message={`${deleteTarget ? formatMoney(deleteTarget.amount, deleteTarget.currency ?? currency) : ''} מ${deleteTarget?.source ?? ''} יימחקו לצמיתות.`}
         loading={working}
       />
     </div>

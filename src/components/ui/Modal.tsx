@@ -59,7 +59,7 @@ export function Modal({
             <h2 className="font-display text-lg font-semibold tracking-tight text-ink">{title}</h2>
             {description ? <p className="mt-0.5 text-xs text-muted">{description}</p> : null}
           </div>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close dialog">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="סגירת החלון">
             <X size={18} />
           </Button>
         </div>

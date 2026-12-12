@@ -67,8 +67,8 @@ html.light {
   --color-amber-ok: #f59e0b;
   --color-rose-bad: #f43f5e;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Heebo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Rubik', 'Heebo', ui-sans-serif, system-ui, sans-serif;
 
   --radius-xl2: 1.25rem;
 

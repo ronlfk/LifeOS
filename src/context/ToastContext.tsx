@@ -71,7 +71,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div className="pointer-events-none fixed bottom-5 right-5 z-[100] flex w-[min(24rem,calc(100vw-2.5rem))] flex-col gap-2.5">
+      <div className="pointer-events-none fixed bottom-5 end-5 z-[100] flex w-[min(24rem,calc(100vw-2.5rem))] flex-col gap-2.5">
         {toasts.map((t) => {
           const Icon = ICON[t.kind];
           return (
@@ -93,7 +93,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               </div>
               <button
                 onClick={() => dismiss(t.id)}
-                aria-label="Dismiss notification"
+                aria-label="סגירת ההודעה"
                 className="rounded-lg p-1 text-faint transition hover:bg-surface-hover hover:text-ink"
               >
                 <X size={14} />

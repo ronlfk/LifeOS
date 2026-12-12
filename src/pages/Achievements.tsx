@@ -91,36 +91,36 @@ export default function Achievements() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Achievements"
-        subtitle="Unlocked automatically from your real activity - nothing is handed out."
+        title="הישגים"
+        subtitle="נפתח אוטומטית מהפעילות האמיתית שלך - שום דבר לא ניתן במתנה."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Unlocked"
+          label="נפתחו"
           value={`${done}/${total}`}
           icon={<Trophy size={17} />}
           accent="#f0b429"
           footer={<ProgressBar value={pct(done, total)} color="#f0b429" />}
         />
         <StatCard
-          label="Latest unlock"
+          label="הפתיחה האחרונה"
           value={latestDef?.title ?? '-'}
           icon={<Medal size={17} />}
           accent="#8b5cf6"
           deltaLabel={
-            latest?.unlockedAt ? format(new Date(latest.unlockedAt), 'd MMM yyyy') : 'Nothing yet'
+            latest?.unlockedAt ? format(new Date(latest.unlockedAt), 'd MMM yyyy') : 'עדיין כלום'
           }
         />
         <StatCard
-          label="Tasks completed"
+          label="משימות שהושלמו"
           value={formatNumber(signals.tasksCompleted)}
           icon={<CheckCheck size={17} />}
           accent="#3b82f6"
         />
         <StatCard
-          label="Best habit streak"
-          value={`${signals.longestHabitStreak} days`}
+          label="רצף ההרגלים הטוב ביותר"
+          value={`${signals.longestHabitStreak} ימים`}
           icon={<Flame size={17} />}
           accent="#f59e0b"
         />
@@ -132,15 +132,15 @@ export default function Achievements() {
           onChange={setGroup}
           size="sm"
           options={[
-            { value: 'all', label: 'All' },
-            { value: 'goals', label: 'Goals' },
-            { value: 'tasks', label: 'Tasks' },
-            { value: 'habits', label: 'Habits' },
-            { value: 'finance', label: 'Finance' },
-            { value: 'growth', label: 'Growth' },
+            { value: 'all', label: 'הכל' },
+            { value: 'goals', label: 'יעדים' },
+            { value: 'tasks', label: 'משימות' },
+            { value: 'habits', label: 'הרגלים' },
+            { value: 'finance', label: 'כספים' },
+            { value: 'growth', label: 'צמיחה' },
           ]}
         />
-        <span className="ml-auto text-xs text-faint">{list.length} achievements</span>
+        <span className="ms-auto text-xs text-faint">{list.length} הישגים</span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
@@ -226,18 +226,18 @@ export default function Achievements() {
 
       <Card>
         <CardHeader
-          title="How unlocking works"
-          subtitle="Every badge is derived from your stored data"
+          title="איך הפתיחה עובדת"
+          subtitle="כל תג נגזר מהנתונים השמורים שלך"
           icon={<Trophy size={16} />}
         />
         <p className="text-[13px] leading-relaxed text-muted">
-          Each time your goals, tasks, habits or transactions change, LifeOS recalculates the
-          signals behind these badges and writes any newly earned ones to
+          בכל פעם שהיעדים, המשימות, ההרגלים או התנועות שלך משתנים, LifeOS מחשב מחדש את
+          הנתונים שמאחורי התגים וכותב כל תג שנפתח זה עתה אל
           <code className="mx-1 rounded bg-surface-2 px-1.5 py-0.5 text-[12px] text-ink">
             users/&#123;uid&#125;/achievements
           </code>
-          with the date you earned it. Delete the underlying data and the progress bars drop with it -
-          an unlocked badge keeps its original date.
+          יחד עם התאריך שבו זכית בו. אם תמחק את הנתונים שמאחוריו, פסי ההתקדמות ירדו בהתאם -
+          אבל תג שכבר נפתח שומר על התאריך המקורי שלו.
         </p>
       </Card>
     </div>

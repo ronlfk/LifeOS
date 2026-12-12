@@ -35,11 +35,11 @@ import { CURRENCIES, cn, downloadFile, initialsOf, toCsv, todayKey } from '@/lib
 type Tab = 'profile' | 'preferences' | 'notifications' | 'data' | 'account';
 
 const TABS: Array<{ value: Tab; label: string; icon: typeof User }> = [
-  { value: 'profile', label: 'Profile', icon: User },
-  { value: 'preferences', label: 'Preferences', icon: Palette },
-  { value: 'notifications', label: 'Notifications', icon: Bell },
-  { value: 'data', label: 'Data', icon: Database },
-  { value: 'account', label: 'Account', icon: ShieldAlert },
+  { value: 'profile', label: 'פרופיל', icon: User },
+  { value: 'preferences', label: 'העדפות', icon: Palette },
+  { value: 'notifications', label: 'התראות', icon: Bell },
+  { value: 'data', label: 'נתונים', icon: Database },
+  { value: 'account', label: 'חשבון', icon: ShieldAlert },
 ];
 
 export default function Settings() {
@@ -79,29 +79,29 @@ export default function Settings() {
 
   const counts = useMemo(
     () => [
-      { label: 'Goals', value: goals.length },
-      { label: 'Tasks', value: tasks.length },
-      { label: 'Habits', value: habits.length },
-      { label: 'Check-ins', value: habitLogs.length },
-      { label: 'Transactions', value: transactions.length },
-      { label: 'Milestones', value: milestones.length },
-      { label: 'Achievements', value: achievements.length },
-      { label: 'Daily snapshots', value: dailyStats.length },
+      { label: 'יעדים', value: goals.length },
+      { label: 'משימות', value: tasks.length },
+      { label: 'הרגלים', value: habits.length },
+      { label: 'סימונים', value: habitLogs.length },
+      { label: 'תנועות', value: transactions.length },
+      { label: 'אבני דרך', value: milestones.length },
+      { label: 'הישגים', value: achievements.length },
+      { label: 'תמונות מצב יומיות', value: dailyStats.length },
     ],
     [goals, tasks, habits, habitLogs, transactions, milestones, achievements, dailyStats],
   );
 
   const saveProfile = async () => {
     if (name.trim().length < 2) {
-      toast.error('Enter your name');
+      toast.error('הזן את שמך');
       return;
     }
     setSavingProfile(true);
     try {
       await changeDisplayName(name.trim(), photo.trim() || null);
-      toast.success('Profile updated');
+      toast.success('הפרופיל עודכן');
     } catch {
-      toast.error('Could not update the profile');
+      toast.error('לא הצלחנו לעדכן את הפרופיל');
     } finally {
       setSavingProfile(false);
     }
@@ -112,7 +112,7 @@ export default function Settings() {
       await savePreferences(patch);
       toast.success(label);
     } catch {
-      toast.error('Could not save the setting');
+      toast.error('לא הצלחנו לשמור את ההגדרה');
     }
   };
 
@@ -130,7 +130,7 @@ export default function Settings() {
       dailyStats,
     };
     downloadFile(`lifeos-backup-${todayKey()}.json`, JSON.stringify(payload, null, 2), 'application/json');
-    toast.success('Backup downloaded');
+    toast.success('הגיבוי הורד');
   };
 
   const exportCsvBundle = () => {
@@ -141,26 +141,26 @@ export default function Settings() {
       ...milestones.map((m) => ({ kind: 'milestone', title: m.title, date: m.date, status: m.reached ? 'reached' : 'open', category: m.area, amount: '' })),
     ];
     if (rows.length === 0) {
-      toast.info('Nothing to export yet');
+      toast.info('אין עדיין מה לייצא');
       return;
     }
     downloadFile(`lifeos-data-${todayKey()}.csv`, toCsv(rows), 'text/csv');
-    toast.success('CSV export ready');
+    toast.success('ייצוא ה-CSV מוכן');
   };
 
   const removeAccount = async () => {
     setDeleting(true);
     try {
       await deleteAccount();
-      toast.success('Account deleted');
+      toast.success('החשבון נמחק');
     } catch (err) {
       if (err instanceof FirebaseError && err.code === 'auth/requires-recent-login') {
         toast.error(
-          'Please sign in again first',
-          'For security, Firebase needs a fresh sign-in before deleting an account.',
+          'התחבר שוב קודם',
+          'מטעמי אבטחה, Firebase דורש התחברות מחדש לפני מחיקת חשבון.',
         );
       } else {
-        toast.error('Could not delete the account');
+        toast.error('לא הצלחנו למחוק את החשבון');
       }
       setConfirmDelete(false);
     } finally {
@@ -170,7 +170,7 @@ export default function Settings() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Settings" subtitle="Your profile, preferences and data." />
+      <PageHeader title="הגדרות" subtitle="הפרופיל, ההעדפות והנתונים שלך." />
 
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
         <nav className="flex gap-1.5 overflow-x-auto lg:flex-col">
@@ -194,7 +194,7 @@ export default function Settings() {
         <div className="flex flex-col gap-5">
           {tab === 'profile' ? (
             <Card>
-              <CardHeader title="Profile information" subtitle="How you appear inside LifeOS" icon={<User size={16} />} />
+              <CardHeader title="פרטי פרופיל" subtitle="איך אתה מופיע בתוך LifeOS" icon={<User size={16} />} />
               <div className="flex flex-wrap items-center gap-4">
                 {photo ? (
                   <img
@@ -215,7 +215,7 @@ export default function Settings() {
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {user?.providerData.map((p) => (
                       <Badge key={p.providerId}>
-                        {p.providerId.replace('.com', '').replace('password', 'Email')}
+                        {p.providerId.replace('.com', '').replace('password', 'אימייל')}
                       </Badge>
                     ))}
                   </div>
@@ -223,15 +223,15 @@ export default function Settings() {
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <Field label="Display name" htmlFor="set-name">
+                <Field label="שם תצוגה" htmlFor="set-name">
                   <Input id="set-name" value={name} onChange={(e) => setName(e.target.value)} />
                 </Field>
-                <Field label="Email" hint="managed by Firebase Auth" htmlFor="set-email">
+                <Field label="אימייל" hint="מנוהל על ידי Firebase Auth" htmlFor="set-email">
                   <Input id="set-email" value={user?.email ?? ''} disabled />
                 </Field>
                 <Field
-                  label="Profile picture URL"
-                  hint="optional"
+                  label="כתובת תמונת פרופיל"
+                  hint="לא חובה"
                   htmlFor="set-photo"
                   className="sm:col-span-2"
                 >
@@ -245,7 +245,7 @@ export default function Settings() {
               </div>
               <div className="mt-5 flex justify-end">
                 <Button onClick={() => void saveProfile()} loading={savingProfile}>
-                  Save profile
+                  שמור פרופיל
                 </Button>
               </div>
             </Card>
@@ -254,12 +254,12 @@ export default function Settings() {
           {tab === 'preferences' ? (
             <>
               <Card>
-                <CardHeader title="Currency" subtitle="Used across the financial dashboard" icon={<Palette size={16} />} />
-                <Field label="Display currency" htmlFor="set-currency">
+                <CardHeader title="מטבע" subtitle="בשימוש בכל לוח הכספים" icon={<Palette size={16} />} />
+                <Field label="מטבע תצוגה" htmlFor="set-currency">
                   <Select
                     id="set-currency"
                     value={profile?.currency ?? 'ILS'}
-                    onChange={(e) => void setPref({ currency: e.target.value as Currency }, 'Currency updated')}
+                    onChange={(e) => void setPref({ currency: e.target.value as Currency }, 'המטבע עודכן')}
                     className="sm:max-w-xs"
                   >
                     {(Object.keys(CURRENCIES) as Currency[]).map((c) => (
@@ -272,13 +272,13 @@ export default function Settings() {
               </Card>
 
               <Card>
-                <CardHeader title="Theme" subtitle="Dark is the default" icon={profile?.theme === 'light' ? <Sun size={16} /> : <Moon size={16} />} />
+                <CardHeader title="Theme" subtitle="כהה היא ברירת המחדל" icon={profile?.theme === 'light' ? <Sun size={16} /> : <Moon size={16} />} />
                 <Segmented
                   value={profile?.theme ?? 'dark'}
-                  onChange={(theme) => void setPref({ theme: theme as ThemeName }, 'Theme updated')}
+                  onChange={(theme) => void setPref({ theme: theme as ThemeName }, 'ערכת הנושא עודכנה')}
                   options={[
-                    { value: 'dark', label: 'Dark' },
-                    { value: 'light', label: 'Light' },
+                    { value: 'dark', label: 'כהה' },
+                    { value: 'light', label: 'בהיר' },
                   ]}
                 />
               </Card>
@@ -288,38 +288,38 @@ export default function Settings() {
           {tab === 'notifications' ? (
             <Card>
               <CardHeader
-                title="Notification preferences"
-                subtitle="Stored on your profile and respected by the in-app prompts"
+                title="העדפות התראות"
+                subtitle="נשמר בפרופיל שלך ומכובד על ידי ההתראות באפליקציה"
                 icon={<Bell size={16} />}
               />
               <div className="divide-y divide-[var(--border)]">
                 <Toggle
-                  label="Daily planning reminder"
-                  description="Nudge me to plan the day if nothing is scheduled."
+                  label="תזכורת תכנון יומי"
+                  description="הזכר לי לתכנן את היום אם לא מתוכנן כלום."
                   checked={notifications.dailyReminder}
                   onChange={(v) =>
                     void setPref({ notifications: { ...notifications, dailyReminder: v } }, 'Saved')
                   }
                 />
                 <Toggle
-                  label="Weekly report"
-                  description="Summarise last week's score when I open the app on Monday."
+                  label="דוח שבועי"
+                  description="סכם את ציון השבוע שעבר כשאני פותח את האפליקציה ביום שני."
                   checked={notifications.weeklyReport}
                   onChange={(v) =>
                     void setPref({ notifications: { ...notifications, weeklyReport: v } }, 'Saved')
                   }
                 />
                 <Toggle
-                  label="Goal deadlines"
-                  description="Highlight goals whose target date is within a week."
+                  label="תאריכי יעד"
+                  description="הדגש יעדים שתאריך היעד שלהם בתוך שבוע."
                   checked={notifications.goalDeadlines}
                   onChange={(v) =>
                     void setPref({ notifications: { ...notifications, goalDeadlines: v } }, 'Saved')
                   }
                 />
                 <Toggle
-                  label="Achievement unlocks"
-                  description="Show a toast the moment a badge is earned."
+                  label="פתיחת הישגים"
+                  description="הצג הודעה ברגע שתג נפתח."
                   checked={notifications.achievements}
                   onChange={(v) =>
                     void setPref({ notifications: { ...notifications, achievements: v } }, 'Saved')
@@ -332,7 +332,7 @@ export default function Settings() {
           {tab === 'data' ? (
             <>
               <Card>
-                <CardHeader title="What is stored" subtitle="Live counts from your Firestore documents" icon={<Database size={16} />} />
+                <CardHeader title="מה שמור" subtitle="ספירה חיה מהמסמכים שלך ב-Firestore" icon={<Database size={16} />} />
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {counts.map((c) => (
                     <div key={c.label} className="rounded-xl border border-line bg-surface-2/60 p-3.5">
@@ -346,17 +346,17 @@ export default function Settings() {
               </Card>
 
               <Card>
-                <CardHeader title="Export your data" subtitle="Everything, in a format you own" icon={<Download size={16} />} />
+                <CardHeader title="ייצוא הנתונים שלך" subtitle="הכל, בפורמט שבבעלותך" icon={<Download size={16} />} />
                 <div className="flex flex-wrap gap-2.5">
                   <Button icon={<Download size={16} />} onClick={exportJson}>
-                    Download JSON backup
+                    הורד גיבוי JSON
                   </Button>
                   <Button variant="secondary" icon={<Download size={16} />} onClick={exportCsvBundle}>
-                    Download CSV
+                    הורד CSV
                   </Button>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-muted">
-                  The JSON backup contains every document under your user, exactly as it is stored.
+                  גיבוי ה-JSON מכיל כל מסמך תחת המשתמש שלך, בדיוק כפי שהוא שמור.
                 </p>
               </Card>
             </>
@@ -365,26 +365,26 @@ export default function Settings() {
           {tab === 'account' ? (
             <>
               <Card>
-                <CardHeader title="Session" subtitle="Sign out of this device" icon={<LogOut size={16} />} />
+                <CardHeader title="Session" subtitle="התנתק מהמכשיר הזה" icon={<LogOut size={16} />} />
                 <Button variant="secondary" icon={<LogOut size={16} />} onClick={() => void logout()}>
-                  Log out
+                  התנתקות
                 </Button>
               </Card>
 
               <Card className="border-rose-bad/35">
                 <CardHeader
-                  title="Delete account"
-                  subtitle="Removes every document and the auth account itself"
+                  title="מחיקת חשבון"
+                  subtitle="מוחק כל מסמך ואת חשבון ההתחברות עצמו"
                   icon={<ShieldAlert size={16} />}
                 />
                 <p className="text-[13px] leading-relaxed text-muted">
-                  This deletes your goals, tasks, habits, check-ins, transactions, milestones,
-                  achievements and daily snapshots, then removes your Firebase Authentication account.
-                  It cannot be undone.
+                  הפעולה מוחקת את היעדים, המשימות, ההרגלים, הסימונים, התנועות, אבני הדרך,
+                  ההישגים ותמונות המצב היומיות שלך, ואז מסירה את חשבון ה-Firebase Authentication.
+                  אי אפשר לבטל את זה.
                 </p>
                 <div className="mt-4">
                   <Button variant="danger" icon={<Trash2 size={16} />} onClick={() => setConfirmDelete(true)}>
-                    Delete my account
+                    מחק את החשבון שלי
                   </Button>
                 </div>
               </Card>
@@ -397,9 +397,9 @@ export default function Settings() {
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
         onConfirm={() => void removeAccount()}
-        title="Delete your account?"
-        message="Every document under your user will be permanently deleted, and your sign-in will stop working. This cannot be undone."
-        confirmLabel="Delete everything"
+        title="למחוק את החשבון שלך?"
+        message="כל מסמך תחת המשתמש שלך יימחק לצמיתות, וההתחברות שלך תפסיק לעבוד. אי אפשר לבטל את זה."
+        confirmLabel="מחק הכל"
         loading={deleting}
       />
     </div>

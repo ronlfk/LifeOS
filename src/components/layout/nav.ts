@@ -18,18 +18,18 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, group: 'main' },
-  { to: '/goals', label: 'Goals', icon: Target, group: 'main' },
-  { to: '/tasks', label: 'Tasks & Planner', icon: ListChecks, group: 'main' },
-  { to: '/habits', label: 'Habits & Growth', icon: CalendarCheck, group: 'main' },
-  { to: '/finance', label: 'Finance', icon: Wallet, group: 'main' },
-  { to: '/analytics', label: 'Analytics', icon: BarChart3, group: 'insight' },
-  { to: '/achievements', label: 'Achievements', icon: Trophy, group: 'insight' },
-  { to: '/settings', label: 'Settings', icon: Settings, group: 'system' },
+  { to: '/', label: 'לוח בקרה', icon: LayoutDashboard, group: 'main' },
+  { to: '/goals', label: 'יעדים', icon: Target, group: 'main' },
+  { to: '/tasks', label: 'משימות ויומן', icon: ListChecks, group: 'main' },
+  { to: '/habits', label: 'הרגלים והתפתחות', icon: CalendarCheck, group: 'main' },
+  { to: '/finance', label: 'כספים', icon: Wallet, group: 'main' },
+  { to: '/analytics', label: 'ניתוחים', icon: BarChart3, group: 'insight' },
+  { to: '/achievements', label: 'הישגים', icon: Trophy, group: 'insight' },
+  { to: '/settings', label: 'הגדרות', icon: Settings, group: 'system' },
 ];
 
 export const GROUP_LABEL: Record<NavItem['group'], string> = {
-  main: 'Workspace',
-  insight: 'Insights',
-  system: 'Account',
+  main: 'סביבת עבודה',
+  insight: 'תובנות',
+  system: 'חשבון',
 };
