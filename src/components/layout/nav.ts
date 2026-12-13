@@ -7,6 +7,7 @@ import {
   Target,
   Trophy,
   Wallet,
+  Languages,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -23,6 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/tasks', label: 'משימות ויומן', icon: ListChecks, group: 'main' },
   { to: '/habits', label: 'הרגלים והתפתחות', icon: CalendarCheck, group: 'main' },
   { to: '/finance', label: 'כספים', icon: Wallet, group: 'main' },
+  { to: '/vocabulary', label: 'אוצר מילים', icon: Languages, group: 'main' },
   { to: '/analytics', label: 'ניתוחים', icon: BarChart3, group: 'insight' },
   { to: '/achievements', label: 'הישגים', icon: Trophy, group: 'insight' },
   { to: '/settings', label: 'הגדרות', icon: Settings, group: 'system' },

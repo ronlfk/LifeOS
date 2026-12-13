@@ -142,3 +142,19 @@ export interface Milestone {
   reached: boolean;
   createdAt?: Timestamp | null;
 }
+
+export const WORD_CATEGORIES = ['general', 'business', 'tech', 'academic', 'travel', 'slang'] as const;
+export type WordCategory = (typeof WORD_CATEGORIES)[number];
+
+/** An English word the user is learning. Stored at users/{uid}/vocabulary. */
+export interface VocabWord {
+  id: string;
+  word: string;
+  translation: string;
+  example: string;
+  notes: string;
+  category: WordCategory;
+  learned: boolean;
+  learnedAt: string | null; // yyyy-MM-dd
+  createdAt?: Timestamp | null;
+}

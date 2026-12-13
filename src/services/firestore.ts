@@ -26,6 +26,7 @@ import type {
   Transaction,
   UnlockedAchievement,
   UserProfile,
+  VocabWord,
 } from '@/lib/types';
 import { dayKey, todayKey } from '@/lib/utils';
 
@@ -39,6 +40,7 @@ export const paths = {
   achievements: (uid: string) => collection(db, 'users', uid, 'achievements'),
   dailyStats: (uid: string) => collection(db, 'users', uid, 'dailyStats'),
   milestones: (uid: string) => collection(db, 'users', uid, 'milestones'),
+  vocabulary: (uid: string) => collection(db, 'users', uid, 'vocabulary'),
 };
 
 const withId = <T,>(snap: QueryDocumentSnapshot<DocumentData>): T =>
@@ -282,6 +284,32 @@ export function deleteMilestone(uid: string, id: string) {
   return deleteDoc(doc(paths.milestones(uid), id));
 }
 
+/* ----------------------------- vocabulary ---------------------------- */
+
+export function watchVocabulary(
+  uid: string,
+  cb: (rows: VocabWord[]) => void,
+  onError?: (e: Error) => void,
+) {
+  return onSnapshot(
+    query(paths.vocabulary(uid), orderBy('word')),
+    (snap) => cb(snap.docs.map((d) => withId<VocabWord>(d))),
+    onError,
+  );
+}
+
+export function createWord(uid: string, data: Omit<VocabWord, 'id'>) {
+  return setDoc(doc(paths.vocabulary(uid)), { ...data, createdAt: serverTimestamp() });
+}
+
+export function updateWord(uid: string, id: string, patch: Partial<VocabWord>) {
+  return updateDoc(doc(paths.vocabulary(uid), id), patch);
+}
+
+export function deleteWord(uid: string, id: string) {
+  return deleteDoc(doc(paths.vocabulary(uid), id));
+}
+
 /* ----------------------------- daily stats --------------------------- */
 
 export function watchDailyStats(
@@ -320,6 +348,7 @@ const SUBCOLLECTIONS = [
   'achievements',
   'dailyStats',
   'milestones',
+  'vocabulary',
 ] as const;
 
 /** Deletes every document under the user before the auth account is removed. */

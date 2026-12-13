@@ -12,7 +12,7 @@ import {
   startOfWeek,
   subMonths,
 } from 'date-fns';
-import type { Currency, GoalCategory, Priority, RepeatRule } from './types';
+import type { Currency, GoalCategory, Priority, RepeatRule, WordCategory } from './types';
 
 export function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ');
@@ -186,3 +186,12 @@ export function authErrorMessage(code: string): string {
   };
   return map[code] ?? 'משהו השתבש. נסה שוב.';
 }
+
+export const WORD_CATEGORY_META: Record<WordCategory, { label: string; color: string; tint: string }> = {
+  general: { label: 'כללי', color: '#38bdf8', tint: 'rgba(56,189,248,0.14)' },
+  business: { label: 'עסקים', color: '#8b5cf6', tint: 'rgba(139,92,246,0.16)' },
+  tech: { label: 'טכנולוגיה', color: '#10b981', tint: 'rgba(16,185,129,0.14)' },
+  academic: { label: 'אקדמי', color: '#f59e0b', tint: 'rgba(245,158,11,0.14)' },
+  travel: { label: 'טיולים', color: '#ec4899', tint: 'rgba(236,72,153,0.14)' },
+  slang: { label: 'סלנג', color: '#a3e635', tint: 'rgba(163,230,53,0.14)' },
+};

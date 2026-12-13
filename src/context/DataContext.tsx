@@ -18,6 +18,7 @@ import {
   watchHabitLogs,
   watchHabits,
   watchMilestones,
+  watchVocabulary,
   watchTasks,
   watchTransactions,
 } from '@/services/firestore';
@@ -30,6 +31,7 @@ import type {
   Task,
   Transaction,
   UnlockedAchievement,
+  VocabWord,
 } from '@/lib/types';
 import {
   bySource,
@@ -85,6 +87,7 @@ interface DataApi {
   transactions: Transaction[];
   achievements: UnlockedAchievement[];
   milestones: Milestone[];
+  words: VocabWord[];
   dailyStats: DailyStat[];
   summary: Summary;
   days14: DayMetrics[];
@@ -109,6 +112,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [achievements, setAchievements] = useState<UnlockedAchievement[]>([]);
   const [milestones, setMilestones] = useState<Milestone[]>([]);
+  const [words, setWords] = useState<VocabWord[]>([]);
   const [dailyStats, setDailyStats] = useState<DailyStat[]>([]);
   const [ready, setReady] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -122,6 +126,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       setTransactions([]);
       setAchievements([]);
       setMilestones([]);
+      setWords([]);
       setDailyStats([]);
       setReady(0);
       return;
@@ -139,13 +144,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
 
     const unsubs = [
-      watchGoals(uid, (rows) => { setGoals(rows); bump(); }, fail('goals')),
-      watchTasks(uid, (rows) => { setTasks(rows); bump(); }, fail('tasks')),
-      watchHabits(uid, (rows) => { setHabits(rows); bump(); }, fail('habits')),
+      watchGoals(uid, (rows) => { setGoals(rows); bump(); }, fail('יעדים')),
+      watchTasks(uid, (rows) => { setTasks(rows); bump(); }, fail('משימות')),
+      watchHabits(uid, (rows) => { setHabits(rows); bump(); }, fail('הרגלים')),
       watchHabitLogs(uid, (rows) => { setHabitLogs(rows); bump(); }, fail('סימוני הרגלים')),
-      watchTransactions(uid, (rows) => { setTransactions(rows); bump(); }, fail('transactions')),
-      watchAchievements(uid, (rows) => { setAchievements(rows); bump(); }, fail('achievements')),
-      watchMilestones(uid, (rows) => { setMilestones(rows); bump(); }, fail('milestones')),
+      watchTransactions(uid, (rows) => { setTransactions(rows); bump(); }, fail('תנועות')),
+      watchAchievements(uid, (rows) => { setAchievements(rows); bump(); }, fail('הישגים')),
+      watchMilestones(uid, (rows) => { setMilestones(rows); bump(); }, fail('אבני דרך')),
+      watchVocabulary(uid, (rows) => { setWords(rows); bump(); }, fail('אוצר מילים')),
       watchDailyStats(uid, (rows) => { setDailyStats(rows); bump(); }, fail('סטטיסטיקה יומית')),
     ];
     return () => unsubs.forEach((u) => u());
@@ -273,7 +279,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   /* Persist today's snapshot so historical charts keep real stored data. */
   const lastSaved = useRef<string>('');
   useEffect(() => {
-    if (!user || ready < 8) return;
+    if (!user || ready < 9) return;
     const m = summary.todayMetrics;
     const fingerprint = JSON.stringify([
       m.date,
@@ -304,7 +310,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   /* Unlock achievements that the real data now satisfies. */
   useEffect(() => {
-    if (!user || ready < 8) return;
+    if (!user || ready < 9) return;
     const earned = evaluateAchievements(signals);
     const have = new Set(achievements.map((a) => a.key ?? a.id));
     const fresh = earned.filter((key) => !have.has(key));
@@ -320,7 +326,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<DataApi>(
     () => ({
-      loading: Boolean(user) && ready < 8,
+      loading: Boolean(user) && ready < 9,
       error,
       goals,
       tasks,
@@ -329,6 +335,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       transactions,
       achievements,
       milestones,
+      words,
       dailyStats,
       summary,
       days14,
@@ -352,6 +359,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       transactions,
       achievements,
       milestones,
+      words,
       dailyStats,
       summary,
       days14,

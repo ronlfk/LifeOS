@@ -17,6 +17,7 @@ const Goals = lazy(() => import('@/pages/Goals'));
 const Tasks = lazy(() => import('@/pages/Tasks'));
 const Habits = lazy(() => import('@/pages/Habits'));
 const Finance = lazy(() => import('@/pages/Finance'));
+const Vocabulary = lazy(() => import('@/pages/Vocabulary'));
 const Analytics = lazy(() => import('@/pages/Analytics'));
 const Achievements = lazy(() => import('@/pages/Achievements'));
 const Settings = lazy(() => import('@/pages/Settings'));
@@ -50,6 +51,7 @@ export default function App() {
                     <Route path="/tasks" element={<Tasks />} />
                     <Route path="/habits" element={<Habits />} />
                     <Route path="/finance" element={<Finance />} />
+                    <Route path="/vocabulary" element={<Vocabulary />} />
                     <Route path="/analytics" element={<Analytics />} />
                     <Route path="/achievements" element={<Achievements />} />
                     <Route path="/settings" element={<Settings />} />

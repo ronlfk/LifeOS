@@ -44,7 +44,8 @@ const TABS: Array<{ value: Tab; label: string; icon: typeof User }> = [
 
 export default function Settings() {
   const { user, profile, savePreferences, changeDisplayName, logout, deleteAccount } = useAuth();
-  const { goals, tasks, habits, habitLogs, transactions, milestones, achievements, dailyStats } = useData();
+  const { goals, tasks, habits, habitLogs, transactions, milestones, achievements, dailyStats, words } =
+    useData();
   const toast = useToast();
   const [params, setParams] = useSearchParams();
 
@@ -85,10 +86,11 @@ export default function Settings() {
       { label: 'סימונים', value: habitLogs.length },
       { label: 'תנועות', value: transactions.length },
       { label: 'אבני דרך', value: milestones.length },
+      { label: 'מילים באנגלית', value: words.length },
       { label: 'הישגים', value: achievements.length },
       { label: 'תמונות מצב יומיות', value: dailyStats.length },
     ],
-    [goals, tasks, habits, habitLogs, transactions, milestones, achievements, dailyStats],
+    [goals, tasks, habits, habitLogs, transactions, milestones, words, achievements, dailyStats],
   );
 
   const saveProfile = async () => {
@@ -126,6 +128,7 @@ export default function Settings() {
       habitLogs,
       transactions,
       milestones,
+      vocabulary: words,
       achievements,
       dailyStats,
     };
@@ -139,6 +142,7 @@ export default function Settings() {
       ...goals.map((g) => ({ kind: 'goal', title: g.title, date: g.targetDate, status: g.status, category: g.category, amount: g.currentValue })),
       ...transactions.map((t) => ({ kind: t.type, title: t.source, date: t.date, status: '', category: t.description, amount: t.amount })),
       ...milestones.map((m) => ({ kind: 'milestone', title: m.title, date: m.date, status: m.reached ? 'reached' : 'open', category: m.area, amount: '' })),
+      ...words.map((w) => ({ kind: 'word', title: `${w.word} - ${w.translation}`, date: w.learnedAt ?? '', status: w.learned ? 'learned' : 'learning', category: w.category, amount: '' })),
     ];
     if (rows.length === 0) {
       toast.info('אין עדיין מה לייצא');
