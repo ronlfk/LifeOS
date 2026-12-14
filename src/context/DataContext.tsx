@@ -18,6 +18,7 @@ import {
   watchHabitLogs,
   watchHabits,
   watchMilestones,
+  updateTask,
   watchVocabulary,
   watchTasks,
   watchTransactions,
@@ -323,6 +324,21 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }, 800);
     return () => window.clearTimeout(timer);
   }, [user, ready, signals, achievements]);
+
+  /* Roll forward overdue recurring tasks to today automatically. */
+  useEffect(() => {
+    if (!user || tasks.length === 0) return;
+    const today = todayKey();
+    const overdue = tasks.filter(
+      (t) => !t.completed && t.repeat !== 'none' && t.dueDate < today,
+    );
+    if (overdue.length === 0) return;
+    overdue.forEach((t) => {
+      void updateTask(user.uid, t.id, { dueDate: today }).catch((e) =>
+        console.error('לא הצלחנו לעדכן משימה חוזרת', e),
+      );
+    });
+  }, [user, tasks]);
 
   const value = useMemo<DataApi>(
     () => ({
