@@ -6,6 +6,7 @@ import { ToastProvider } from '@/context/ToastContext';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProtectedRoute, PublicOnlyRoute } from '@/components/layout/ProtectedRoute';
 import { FullScreenLoader } from '@/components/ui';
+import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { firebaseReady, ownerConfigured } from '@/lib/firebase';
 
 import Login from '@/pages/auth/Login';
@@ -34,6 +35,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
+        <UpdatePrompt />
         <AuthProvider>
           <DataProvider>
             <Suspense fallback={<FullScreenLoader />}>
