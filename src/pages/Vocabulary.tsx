@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Languages,
   Pencil,
+  Play,
   Plus,
   Search,
   Sparkles,
@@ -33,6 +34,8 @@ import {
   Textarea,
   PageHeader,
 } from '@/components/ui';
+import { PracticeGame } from '@/components/vocabulary/PracticeGame';
+import { MIN_PRACTICE_WORDS } from '@/lib/practice';
 
 type StatusFilter = 'learning' | 'learned' | 'all';
 
@@ -68,6 +71,7 @@ export default function Vocabulary() {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<VocabWord | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [practiceOpen, setPracticeOpen] = useState(false);
 
   const learnedCount = words.filter((w) => w.learned).length;
   const learningCount = words.length - learnedCount;
@@ -155,6 +159,21 @@ export default function Vocabulary() {
     }
   };
 
+  const markManyLearned = async (ids: string[]) => {
+    if (!user || ids.length === 0) return;
+    try {
+      await Promise.all(
+        ids.map((id) => updateWord(user.uid, id, { learned: true, learnedAt: todayKey() })),
+      );
+      toast.success(
+        'עודכן',
+        `${ids.length === 1 ? 'מילה אחת סומנה' : `${ids.length} מילים סומנו`} כנלמדות.`,
+      );
+    } catch {
+      toast.error('לא הצלחנו לעדכן את המילים');
+    }
+  };
+
   const confirmDelete = async () => {
     if (!user || !deleteTarget) return;
     setDeleting(true);
@@ -175,9 +194,24 @@ export default function Vocabulary() {
         title="אוצר מילים באנגלית"
         subtitle="המילים שאתה עוד לא יודע, התרגום שלהן ומה שכבר נכנס לראש."
         action={
-          <Button icon={<Plus size={16} />} onClick={openNew}>
-            מילה חדשה
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              variant="secondary"
+              icon={<Play size={15} />}
+              disabled={words.length < MIN_PRACTICE_WORDS}
+              title={
+                words.length < MIN_PRACTICE_WORDS
+                  ? `צריך לפחות ${MIN_PRACTICE_WORDS} מילים כדי לתרגל`
+                  : undefined
+              }
+              onClick={() => setPracticeOpen(true)}
+            >
+              תרגול
+            </Button>
+            <Button icon={<Plus size={16} />} onClick={openNew}>
+              מילה חדשה
+            </Button>
+          </div>
         }
       />
 
@@ -416,6 +450,13 @@ export default function Vocabulary() {
           ) : null}
         </div>
       </Modal>
+
+      <PracticeGame
+        open={practiceOpen}
+        onClose={() => setPracticeOpen(false)}
+        words={words}
+        onMarkLearned={markManyLearned}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

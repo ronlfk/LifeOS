@@ -77,6 +77,8 @@ html.light {
   --animate-pop: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
+  --animate-flip-in: flip-in 0.5s cubic-bezier(0.21, 1, 0.21, 1) both;
+  --animate-shake: shake 0.4s ease-in-out both;
 }
 
 @keyframes fade-up {
@@ -98,6 +100,16 @@ html.light {
 @keyframes float {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -18px, 0); }
+}
+/* The practice card turns over as the next word comes up. */
+@keyframes flip-in {
+  from { opacity: 0; transform: perspective(900px) rotateX(-62deg); }
+  to { opacity: 1; transform: perspective(900px) rotateX(0); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
 }
 
 * { border-color: var(--border); }
